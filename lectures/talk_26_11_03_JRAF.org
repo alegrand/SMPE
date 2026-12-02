@@ -1,0 +1,1236 @@
+# -*- coding: utf-8 -*-
+# -*- mode: org -*-
+#+Title:  Quelle position adopter face au déferlement de l’IA?\newline
+#+Author: Arnaud Legrand, ADN team (Anthropocene, Degrowth, and ICT)\medskip\newline\logoInstitutions
+#+DATE:  \vspace{3cm}\JDEVlogo JRAF\newline November 2026\newline\begin{overlayarea}{1.05\linewidth}{0cm}\vspace{-3.2cm}\hfill{\mylogo}\end{overlayarea}\vspace{-1.0cm}
+#+LANGUAGE: en
+#+STARTUP: beamer indent inlineimages logdrawer
+#+TAGS: noexport(n)
+#+LATEX_COMPILER: lualatex -shell-escape
+
+#+PROPERTY: header-args  :session :eval never-export :exports both
+#+DRAWERS: latex_headers
+
+:latex_headers:
+#+LaTeX_CLASS: beamer
+#+LATEX_CLASS_OPTIONS: [10pt,presentation,xcolor={usenames,dvipsnames,svgnames,table}]
+# # aspectratio=169
+#+OPTIONS:   H:2 num:t toc:nil \n:nil @:t ::t |:t ^:nil -:t f:t *:t <:t
+#+LATEX_HEADER: \usedescriptionitemofwidthas{bl}
+#+LATEX_HEADER: \usepackage[T1]{fontenc}
+#+LATEX_HEADER: \usepackage[utf8]{inputenc}
+#+LATEX_HEADER: \usepackage{ifthen,amsmath,amstext,gensymb,amssymb}
+#+LATEX_HEADER: \usepackage{relsize}
+#+LATEX_HEADER: \usepackage{boxedminipage,xspace,multicol}
+#+LATEX_HEADER: %%%%%%%%% Begin of Beamer Layout %%%%%%%%%%%%%
+#+LATEX_HEADER: \ProcessOptionsBeamer
+#+LATEX_HEADER: \usetheme[numbering=fraction,titleformat=smallcaps,progressbar=frametitle]{metropolis}
+#+LATEX_HEADER: %\usepackage{fontawesome}
+#+LATEX_HEADER: \usecolortheme[named=BrickRed]{structure}
+#+LATEX_HEADER: %%%%%%%%% End of Beamer Layout %%%%%%%%%%%%%
+
+#+LATEX_HEADER: %%%%%%%%% Emojis %%%%%%%%%%%%%
+#+LATEX_HEADER: %\usepackage{iftex}
+#+LATEX_HEADER: %\ifpdftex\usepackage{pmboxdraw}\else\usepackage{fontspec}\setmonofont{DejaVu Sans Mono}\fi % to enable characters like ├ and ─ 
+#+LATEX_HEADER: \usepackage{emoji}
+#+LATEX_HEADER: % \usepackage{hwemoji} (pour pdflatex en utf8 direct)
+
+#+LATEX_HEADER: \usepackage{array}
+#+LATEX_HEADER: \newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+#+LATEX_HEADER: \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+#+LATEX_HEADER: \newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+#+LATEX_HEADER: \usepackage{verbments}
+#+LATEX_HEADER: \usepackage{xcolor}
+#+LATEX_HEADER: \usepackage{color}
+#+LATEX_HEADER: \usepackage{url} \urlstyle{sf}
+#+LATEX_HEADER: \let\alert=\structure % to make sure the org * * works of tools
+#+LATEX_HEADER: %\let\tmptableofcontents=\tableofcontents
+#+LATEX_HEADER: %\def\tableofcontents{}
+#+LATEX_HEADER: \let\hrefold=\href
+#+LATEX_HEADER: \usepackage{ifluatex}
+#+LATEX_HEADER: \ifpdftex
+#+LATEX_HEADER:   \usepackage[normalem]{ulem}\usepackage{soul}
+#+LATEX_HEADER:   % \usepackage{color}
+#+LATEX_HEADER:   \definecolor{lightorange}{rgb}{1,.9,.7}
+#+LATEX_HEADER:   \sethlcolor{lightorange}
+#+LATEX_HEADER:   \definecolor{lightgreen}{rgb}{.7,.9,.7}
+#+LATEX_HEADER:   \makeatother
+#+LATEX_HEADER:      \renewcommand{\href}[2]{\hrefold{#1}{\SoulColor{lightorange}\hl{#2}}}
+#+LATEX_HEADER:      % \renewcommand{\uline}[1]{\SoulColor{lightorange}\hl{#1}}
+#+LATEX_HEADER:      % \renewcommand{\emph}[1]{\SoulColor{lightorange}\hl{#1}}
+#+LATEX_HEADER:   \makeatletter
+#+LATEX_HEADER:   \newcommand\SoulColor[1]{%
+#+LATEX_HEADER:   \sethlcolor{#1}%
+#+LATEX_HEADER:   \let\set@color\beamerorig@set@color%
+#+LATEX_HEADER:   \let\reset@color\beamerorig@reset@color}
+#+LATEX_HEADER: \else
+#+LATEX_HEADER:    \usepackage[soul]{lua-ul}
+#+LATEX_HEADER:    \usepackage{tcolorbox}
+#+LATEX_HEADER:      \renewcommand{\href}[2]{\hrefold{#1}{\begin{tcolorbox}[colback=orange!30!white,size=minimal,hbox,on line]{#2}\end{tcolorbox}}}
+#+LATEX_HEADER:      \let\textttold=\texttt
+#+LATEX_HEADER:      \renewcommand\texttt[1]{\begin{tcolorbox}[colback=green!30!white,size=minimal,hbox,on line]{\smaller\textttold{#1}}\end{tcolorbox}}
+#+LATEX_HEADER: \fi
+#+LATEX_HEADER: % 
+#+LATEX_HEADER: % \renewcommand\alert[1]{\SoulColor{lightgreen}\hl{#1}}
+#+LATEX_HEADER: % \AtBeginSection{\begin{frame}{Outline}\tableofcontents\end{frame}}
+#+LATEX_HEADER: \usepackage[export]{adjustbox}
+#+LATEX_HEADER: \graphicspath{{fig/}}
+# #+LATEX_HEADER: \usepackage{tikzsymbols}
+# #+LATEX_HEADER: \def\smiley{\Smiley[1][green!80!white]}
+# #+LATEX_HEADER: \def\frowny{\Sadey[1][red!80!white]}
+# #+LATEX_HEADER: \def\winkey{\Winkey[1][yellow]}
+#+LATEX_HEADER: \def\JDEVlogo{}%\includegraphics[height=1cm]{./images/jdevLogo.pdf}}
+#+LATEX_HEADER: \def\mylogo{\includegraphics[height=2.5cm]{./images/in_science_we_trust.jpg}}
+#+LATEX_HEADER: \def\logoInstitutions{\includegraphics[height=.7cm]{./images/Logo-UGA2020.pdf}\quad\includegraphics[height=.7cm]{./images/Logo-CNRS.pdf}\quad\includegraphics[height=.7cm]{./images/Logo-Inria.pdf}\includegraphics[height=.7cm]{./images/Logo-Lig2.pdf}\vspace{-.7cm}}
+#+LATEX_HEADER: %\usepackage{pgf}  
+#+LATEX_HEADER: %\logo{\pgfputat{\pgfxy(-2,6.5)}{\pgfbox[center,base]{\includegraphics[height=1cm]{./images/jdevLogo.pdf}}}}
+#+LATEX_HEADER: \usepackage{tikz}
+#+LATEX_HEADER: \newcommand{\prohibition}[1]{%
+#+LATEX_HEADER:   \begin{tikzpicture}[baseline=-0.5ex, line width=0.12em, red]
+#+LATEX_HEADER:     \node at (0,0) {\small\textcolor{white}{#1}};
+#+LATEX_HEADER:     \draw (0,0) circle (0.8em);
+#+LATEX_HEADER:     \draw (-0.5em, -0.5em) -- (0.5em, 0.5em);
+#+LATEX_HEADER:   \end{tikzpicture}%
+#+LATEX_HEADER: }
+
+#+LaTeX: \newsavebox{\temp}
+
+#+BEGIN_EXPORT latex
+  \newcommand{\myfbox}[2][gray!20]{\bgroup\scalebox{.7}{\colorbox{#1}{{\vphantom{pS}#2}}}\egroup} % \fbox
+  %\def\myfbox#1{#1} % \fbox
+#+END_EXPORT
+
+#+BEGIN_EXPORT latex
+\def\etal{\textit{et al.}\xspace}
+\def\eg{e.g.,\xspace}
+#+END_EXPORT
+
+#+BEGIN_EXPORT latex
+\def\changefont#1{%
+  \setbeamertemplate{itemize/enumerate body begin}{#1}
+  \setbeamertemplate{itemize/enumerate subbody begin}{#1}
+  #1}
+#+END_EXPORT
+
+#+BEGIN_EXPORT latex
+\let\epsilon=\varepsilon
+\let\leq=\leqslant
+\let\geq=\geqslant
+
+\def\Scalebox#1{\scalebox{.9}{#1}}
+\def\ScaleboxI#1{\Scalebox{\textit{#1}}}
+#+END_EXPORT
+:end:
+
+* Image sources                                                    :noexport:
+- https://upload.wikimedia.org/wikipedia/commons/1/11/Tuskegee-syphilis-experiment-test-subjects.gif
+- https://media.npr.org/assets/img/2021/02/11/item470-full23_custom-6a71024ec8a78668e7c9579d545ee83ee5639407-s1100-c50.jpg
+- https://media.nouvelobs.com/referentiel/633x306/16566012.jpg seralini.jpg
+- https://www.ihes.fr/wp-content/uploads/2021/07/Picture_a_Scientist_patchwork_web_credits.jpg picture_a_scientist.jpg
+#+begin_src shell :results output :exports both
+curl 'https://pbs.twimg.com/media/E6mewvaWEAEKBfL?format=jpg&name=medium' -o images/bik/data_fab1_1.jpg
+curl 'https://pbs.twimg.com/media/E6mg5GqWUAI6tCc?format=jpg&name=medium' -o images/bik/data_fab1_2.jpg
+curl 'https://pbs.twimg.com/media/E8hP8l3XMAAxT-Z?format=jpg&name=medium' -o images/bik/data_fab2_1.jpg
+curl 'https://pbs.twimg.com/media/E8hZU7WWEAM330t?format=jpg&name=medium' -o images/bik/data_fab2_2.jpg
+curl 'https://pbs.twimg.com/media/FHzlp0YVgAEsIs1?format=jpg&name=medium' -o images/bik/image_fab1_2.jpg
+curl 'https://pbs.twimg.com/media/FHwhereUYAAJKYM?format=jpg&name=medium' -o images/bik/image_fab2_1.jpg
+curl 'https://pbs.twimg.com/media/FHwmbiVUcAUjDRk?format=jpg&name=medium' -o images/bik/image_fab2_2.jpg
+curl 'https://pbs.twimg.com/media/FHtyNjgVUAADqvI?format=jpg&name=medium' -o images/bik/image_fab3_1.jpg
+curl 'https://pbs.twimg.com/media/FHtzRIgVEAAMmK6?format=jpg&name=medium' -o images/bik/image_fab3_2.jpg
+curl 'https://pbs.twimg.com/media/FHqPOf4VQAIb0ck?format=jpg&name=medium' -o images/bik/image_fab4_1.jpg
+curl 'https://pbs.twimg.com/media/FIxcx3pUYAIaPaR?format=jpg&name=medium' -o images/bik/image_fab5_1.jpg
+curl 'https://pbs.twimg.com/media/FIxdpb7VgAoAeZX?format=jpg&name=medium' -o images/bik/image_fab5_2.jpg
+#+end_src
+
+#+RESULTS:
+
+* Organisation
+** Cadrage
+« Quelle position adopter face au déferlement de l’IA? »\medskip
+
+\small\em
+L’IA continue son développement avec un rythme jamais atteint
+auparavant. Difficile, voire impossible à suivre.
+
+Sur le plan environnemental, notre communauté informatique semble s'accorder sur un constat commun de consommations énergétiques très élevées.
+
+C'est un *sujet clivant* où l'on trouve d’un côté les optimistes qui soutiennent ce développement comme sources et leviers pour atténuer les effets de la crise climatique, et qui veulent *accompagner le mouvement*, et d'un autre côté, celles et ceux qui appellent à une *réduction drastique* au regard des fortes externalités négatives, voire un démantèlement.
+
+L'objectif de cette table ronde est de *partager quelques témoignages sur le changement de pratiques* en travail (en recherche) et de *confronter différents points de vues*.
+** Organisation
+- Débat mouvant :: maths/info, usage, impact, choisi, regulation \medskip
+- Exposés :: (suivi de clarifications si besoin)
+  - Arnaud Legrand (CNRS, UGA), informaticien, \rlap{reproductibilité}
+  - François Dahmani (UGA), mathématicien et directeur de \rlap{l'ÉD MSTII}
+  - Charles Khouri (CHU Grenoble), pharmacologue
+  - Alexandre Hocquet (Université de Lorraine), historien des sciences et technique\medskip
+- Discussion collective ::
+# - Chacun prend le temps pour digérer ce qui s'est dit, réfléchir à ce qu'il en retire, identifie des questions. 3 minutes
+# - Discussion par groupe de 3-5. 5 minutes -> pas plus d'une minute...
+#   - 5-10 min de discussion, 5 minutes de préparation de questions (pas d'obligation, si pas de question intéressante)
+#   - Modalité récupération question: poser la question, l'écrire, ...
+#   - Récupérer les bouts de papier.
+#   - Identifier les "gros" sujets ou les questions qui nous paraissent particulièrement pertinent
+* Debunking a few Myths About Technology
+#+latex: \def\Gear{\ensuremath{\text{\emoji{gear}}}\xspace}
+#+latex: \def\Angel{\ensuremath{\text{\emoji{baby-angel}}}\xspace}
+#+latex: \def\Devil{\ensuremath{\text{\emoji{angry-face-with-horns}}}\xspace}
+#+latex: \def\Shrug{\ensuremath{\text{\emoji{shrug}}}\xspace} % neutral-face
+#+latex: \def\Neutral{\ensuremath{\text{\emoji{shrug}}}\xspace} % neutral-face
+#+latex: \def\Neutral{\ensuremath{\text{\emoji{neutral-face}}}\xspace} % neutral-face
+
+#+latex: %\newcommand{\⚙️}{\ensuremath{\text{\emoji{gear}}}\xspace}
+#+latex: \csdef{⚙️}{\ensuremath{\text{\emoji{gear}}}\xspace}
+#+latex: \newcommand{\√}[1]{\sqrt{#1}}
+#+latex: \catcode`\👼=\active
+#+latex: \newcommand{\👼}{\ensuremath{\text{\emoji{gear}}}\xspace}
+#+latex: %\csdef{👼}{\ensuremath{\text{\emoji{gear}}}\xspace}
+
+** Technology Neutrality (1/2)
+\null\vspace{-1cm}
+$$\boxed{\Gear = \Angel \text{ or } \Devil ?}$$
+
+#+begin_quote
+Technology is neither good nor bad. I believe technology is \rlap{neutral}
+
+\flushright\bgroup\small-- A random MIT Elec. Eng. professor on the radio (10/2026) \egroup
+#+end_quote
+- Instrumental use :: A tool has no moral agency of its own; human choices/use determine whether the outcome is beneficial or \rlap{harmful}
+- Dual nature :: The same underlying capability (e.g., electricity, knife, AI) can support constructive goals or destructive ones\pause\medskip
+
+#+latex: \centerline{$\boxed{\forall \Gear, \Gear \not\in \{\Angel, \Devil\} \quad \Gear = \Neutral}$}\medskip
+#+begin_quote
+  \hfill\approx "*Guns don't kill people, people kill people*" [[[https://en.wikipedia.org/wiki/Guns_don't_kill_people,_people_kill_people#Guns_don't_kill,_technological_neutrality][wikipedia]]]
+  \flushright\bgroup\small -- National Rifle Association \emoji{nauseated-face}\egroup\pause
+#+end_quote
+# Le CDC dénombre 15 364 meurtres par arme à feu aux États-Unis en 2024, soit 42 par jour.
+# en 2021, 42 939 citoyens américains sont morts dans des accidents de voiture,
+# Chaque année, on dénombre 5 millions d’accidents de la route aux Etats Unis dont plus de 32 700 sont mortels. Ce sont 570 accidents toutes les heures. https://globometer.com/auto-accidents-usa.php
+# Le rapport sur les statistiques du cancer 2025 de l'American Cancer Society a projeté environ 618 120 décès par cancer aux États-Unis en 2025.
+
+\vspace{-1em}
+***                                                                  :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .3
+:END:
+\includegraphics[height=2.5cm]{images/neutralite-technique-xl-2xl-md.png}
+***                                                                :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .62
+:END:
+\smallskip
+
+_Tools are designed with an *intent*_
+
+** Technology Neutrality (2/2)
+\null\vspace{-1em}
+#+begin_quote
+La technique n'est ni bonne, ni mauvaise, ni neutre.
+\flushright\bgroup\small -- \textbf{Ellul}, /Réflexions sur l'ambivalence du progrès technique/ (1965)\egroup
+#+end_quote
+#+latex: \centerline{\boxed{$\forall\Gear, \Angel+\Devil \subset \Gear  \quad \forall\Gear, \Gear \ne \Neutral$}}\pause
+#+begin_quote
+Technology is neither good nor bad; nor is it neutral.
+\flushright\bgroup\small -- \textbf{Kranzberg}, /Technology and History: "Kranzberg's Laws"/ (1986)\egroup
+#+end_quote
+#+latex: \centerline{\boxed{$\exists\Gear, \Angel\leadsto\Devil \text{and} \Devil\leadsto\Angel  \quad \forall\Gear, \Gear \ne \Neutral$}}\medskip
+
+_Tools radically change the world through complex dynamics_\pause\bigskip
+
+   # J’entends par là que le développement de la technique n’est ni bon, ni mauvais, ni neutre — mais qu’il est fait d’un mélange complexe d’éléments positifs et négatifs — « bons » et « mauvais » si on veut adopter un vocabulaire moral. J’entends encore par là qu’il est impossible de dissocier ces facteurs, de façon à obtenir une technique purement bonne et qu’il ne dépend absolument pas de l’usage que nous faisons de l’outillage technique d’avoir des résultats exclusivement bons. En effet, dans cet usage même nous sommes à notre tour modifiés. Dans l’ensemble du phénomène technique, nous ne restons pas intacts, nous sommes non seulement orientés indirectement par cet appareillage lui-même, mais en outre adaptés en vue d’une meilleure utilisation de la technique grâce aux moyens psychologiques d’adaptation. Ainsi nous cessons d’être indépendants : nous ne sommes pas un sujet au milieu d’objets sur lesquels nous pourrions avoir une influence autonome, à l’égard desquels nous pourrions librement décider de notre conduite : nous sommes étroitement impliqués par cet univers technique, conditionnés par lui. Nous ne pouvons plus poser d’un côté l’homme — de l’autre l’outillage. — Nous sommes obligés de considérer comme un tout « l’homme — dans l’univers technique ».
+
+   # Jacques Ellul (1912 -- 1994) https://www.jstor.org/stable/40777750 Réflexions sur l'ambivalence du progrès technique, 1965
+   # Voir aussi https://librecours.net/modules/lownum/low11/web/co/num01c000.html
+   
+   # Melvin Kranzberg (1917--1995) https://www.jstor.org/stable/3105385 Technology and History: "Kranzberg's Laws" (1986),  founders of the Society for the History of Technology 
+   # https://www.technologystories.org/first-and-second-laws/
+   # https://blog.louisderrac.com/media/posts/370/responsive/neutralite-technique-xl-2xl-md.png
+   # https://purdue.edu/critical-data-studies/collaborative-glossary/technological-neutrality.php
+   # Neutrality is defined as “the freedom of individuals and organizations to choose the most appropriate technology adequate to their needs and requirements for development, acquisition, use or commercialization, without knowledge dependencies involved as information or data”
+   # (et neutralité du net ?)
+
+
+#+begin_quote
+\small En Grèce ancienne, le terme de *pharmakon* désigne à la fois le remède, le poison, et le bouc-émissaire. Tout objet technique est pharmacologique : il est à la fois *poison et remède*.
+[..] La même chose, selon son *usage*, son *dosage*, son orientation, peut basculer de l’un à l’autre.
+\hfill\bgroup\small -- \textbf{Stiegler}, /La Technique et le temps/, 1994\egroup
+#+end_quote
+#+latex: \centerline{\boxed{$\forall\Gear, \scalebox{.4}{\Gear}=\Angel \text{and}\scalebox{1.5}{\Gear}=\Devil$}}
+
+# \pause\bigskip
+# #+begin_quote
+# In ancient Greece, the term *pharmakon* referred both to a remedy, a poison, and a scapegoat.
+# Every technical object is pharmacological: it is both a poison and a remedy. 
+# [..] The same thing, depending on its use, its dosage, its orientation, can switch from one to the other.
+
+# \flushright -- Bernard Stiegler, /La Technique et le temps/, 1994
+# #+end_quote
+
+# https://www.radiofrance.fr/franceculture/podcasts/ce-qui-nous-arrive-sur-la-toile/internet-n-est-pas-neutre-internet-est-un-pharmakon-9357167
+# Mais qu’elle soit à la fois poison et remède ne signifie pas qu’elle soit neutre. Car, comme les remèdes et les poisons, les technologies n’agissent pas toutes au même endroit. Alors où agit Internet ? Internet, c’est le pharmakon de la parole minoritaire, de la parole contestatrice, de la parole qui n’a pas accès aux autres médias. En cela, et dans une logique qui s’inscrit dans « liberté d’expression » à l’américaine, il est le lieu où peut s’épanouir une parole qui va contre les dogmes, il est aussi le lieu où peut s’épanouir une parole qui va contre la vérité. Il est le lieu où peuvent se diffuser ces régimes de paroles qui sont contradictoires dans leur rapport à la vérité mais qui partagent la qualité de contester un ordre établi.
+
+# https://chatonsky.net/pharmakons/
+# C’est ce que Stiegler appelle l’ambivalence constitutive de tout pharmakon. Et c’est cette ambivalence qui appelle, selon lui, une intervention, une pharmacologie.
+** Framing fallacies
+ \vspace{-.5em}
+#+begin_quote
+"This is is just *a tool* that requires a *thoughtful use*"
+#+end_quote
+A *framing* that crushes differences (\emoji{airplane}\emoji{kitchen-knife}\emoji{radioactive}\emoji{hammer}\emoji{spider-web}\emoji{toothbrush}\emoji{robot})
+
+- What conditions are required for ChatGPT/Claude/... to exist? ::   \footnotesize
+  - *Data centers*, telecommunication networks
+  - Electronic component manufacturing *plants*, *mines*
+  - *Billions of dollars* invested in salaries for AI engineers, computing infrastructure to train models, R&D to develop specialized computers, etc.
+  - The *exploitation of human labor* for training and fine-tuning models, pursuing a neocolonial logic
+    #  (millions of people, primarily in the Global South, are paid a few cents to label data) 
+  - *Theft* of a vast number of copyrighted works and *plundering* of every \rlap{open work}
+  - The *interaction data* of every user with AI agents
+    # Le raisonnement selon lequel « l’IA ne serait qu’un outil » revient à mettre sur un même plan le couteau à pain, le smartphone, l’avion, le marteau, Internet, la bombe atomique et la brosse à cheveux.
+  \pause\normalsize\smallskip
+- What are the effects on society? on science? ::  \medskip\pause
+- What are the intentions of the "tool" developers/promoters? ::   \footnotesize
+  - Scientific progress for Mankind? Return on investment?
+  - Technological lock-in or Radical Monopoly?
+  - Controlling the “existential risk” that AI would pose to humanity? An arms race in the Age of Finitude?
+  - Techno-fascism, state dismentling, and global surveillance?
+* The Kratsios doctrine
+** Is Science really only about Facts ?
+*** Bush                                                            :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .6
+:END:
+#+latex: \includegraphics[height=3cm]{images/Vannevar_Bush.png}%
+#+latex: \includegraphics[height=3cm]{images/Science_Endless_Frontier.png}
+
+\hfill\bgroup\small -- \textbf{Vannevar Bush}, July 1945\egroup
+\small
+- Internationalisme humaniste
+- Nécessité d'une science ouverte financée par l'état
+  # makes the case that scientific progress is necessary to a nation’s health, security, and prosperity
+  # scientific progress and public well-being alike depend on the successful symbiosis between science and government
+- Articulation /basic/pure/ et \rlap{\em applied research}
+  # he broadened the meaning of the phrase 'basic research'. In using it to refer simultaneously to the demands of policy-makers for practical innovation and to the interests of scientists in curiosity-driven enquiry, he satisfied both sectors.
+  # With its inherent inscrutability, Bush's 'basic' research descriptor helped to secure a pragmatic compromise between scientists and politicians. The concepts of 'pure' and 'fundamental' research had long presented a narrow view of science in terms of benefits only to scientists. By contrast, basic research could be carried out for curiosity's sake — satisfying scientists — and could meet national needs, pleasing the politicians
+- Création puis direction de la NSF
+
+*** Kratsios                                                        :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .4
+:END:
+#+latex: \includegraphics[height=3cm]{images/Michael_Kratsios.jpg}%
+#+latex: \includegraphics[height=3cm]{images/Science_Golden_Age.png}
+
+\hfill\bgroup\small -- \textbf{Michael Kratsios}, July 2026\egroup
+\small
+- Nationalisme \rlap{"mécanique"}
+- Dérégulation à outrance
+- Technosolutionnisme et accélérationisme
+- Rhétorique populiste \rlap{MAGA}
+***                                                       :B_ignoreheading:
+:PROPERTIES:
+:BEAMER_env: ignoreheading
+:END:
+\medskip
+
+Ancré dans un *capitalisme de la finitude*, un nouveau contrat social
+pour une *science basée sur l'IA* au service de \rlap{l'impérialisme américain}
+
+** The Genesis Mission (Nov. 2025)
+National Labs  + Tech/AI Companies infrastructures\newline\null
+\hfill$\leadsto$ *Closed-loop Research* through *AI* and *Automated labs*
+*** Genesis reproducibility                                         :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .5
+:END:
+#+latex: \includegraphics[width=\linewidth]{images/Genesis_reproducibility_1.png}
+#+latex: \includegraphics[width=\linewidth]{images/Genesis_reproducibility_2.png}
+
+\small-- \textbf{Rick Stevens}, April 2026, \rlap{InPEx Workshop}
+# [[https://inpex.science/wp-content/uploads/sites/5/2026/04/260423_InPEx-2026-Workshop_2.2.1_US-Genesis-Mission_Rick-STEVENS.pdf][slides de Rick Stevens]]: https://inpex.science/workshop/2026-inpex-workshop/
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .5
+:END:
+\small\em
+\textbf{Q:} What fraction of DOE-funded computational papers can an AI agent
+replicate end-to-end ?\newline
+\textbf{A:} (30 papers, 17 days, 1 AI agent with HPC access)\medskip
+
+*The bottleneck is compute*, not Comprehension. With more compute and
+parallel agents, *a lab's annual output becomes auditable in weeks*
+
+** Accelerated Closed-loop Research
+\small \em
+
+*Operating in closed loop*, _AI systems_ can identify which *measurements*
+will yield the most information and adjust course in real time, as
+experimentation scales up by orders of magnitude. If we get this
+right, AI will _accelerate_ every stage of the scientific process. It
+will *help identify the most impactful questions*, generating *hypotheses*
+that would never occur to researchers constrained by their training
+and field. It will *design experiments, optimize protocols, and
+anticipate pitfalls* based on the _full shared record of prior work_. It
+will *analyze data* at scales far exceeding what is currently possible
+and predict behaviors in complex systems that were previously
+impenetrable to mathematical modeling, from large-scale brain dynamics
+to long-range weather patterns.
+
+It will _accelerate_ how scientific results are communicated and
+validated, *breaking the constraining form of the scientific paper*. And
+increasingly, it will participate in the engineering work that
+translates scientific discoveries into *deployable technologies*.
+
+** Achevons le système de publication!
+\small \em
+
+Researchers are now burdened with *reviewing nonsensical AI-generated submissions* while rebutting *low-quality AI-generated reviews* of their own work. Other fields will follow the same trajectory. *When anyone can generate plausible-looking research at industrial scale, the current metrics for evaluating scientific productivity*, like papers published, citations accumulated, and impact factors achieved, *will all fall* to Goodhart’s Law as gameable targets.
+
+The Genesis Mission is building a science generator with *instruments capable of producing scientific discovery at an unprecedented scale*. To sustain progress, we must also build its necessary counterpart: *a verifier equal in rigor and scale*.
+
+*Gold-standard science* (May 2025): Every false result can mislead subsequent researchers \textnormal{(and AI agents!)}, creating cascading failures throughout the enterprise. Increased scientific productivity will not mean anything if the underlying findings are false. 
+The order establishes principles to govern all federally funded research: *reproducibility; transparency*; communication of error and uncertainty; *collaboration* across disciplines; *skepticism* of assumptions; *falsifiability* of hypotheses; *unbiased* peer review; acceptance of negative results; and freedom from conflicts of interest.
+** Toward a new AI/Market-based Governance of Science
+#+latex: \hbox{\hspace{-.05\linewidth}\begin{overlayarea}{1.1\linewidth}{8cm}\footnotesize \em
+A small number of anonymous, *unpaid reviewers who may have vested interests, limited expertise, or simply not enough time, determine what counts as legitimate science*. [..]
+The review panel thus serves as *a convenient liability shield*, allowing decisions to be attributed to “the scientific community” rather than to any *individual who might be held accountable* $\leadsto$ golden tickets, prize challenges, speculative mechanisms, portfolio-based approach, etc. \smallskip
+
+Encode results, runs, hypothesis in the *blockchain*, linking to its creator for more *granular credit attribution*. New modes of financial transaction for scientific knowledge: *direct resources toward problems based on the wisdom of crowds rather than committee review*, potentially faster and more effectively. These pieces lay the foundation for _continuous, market-mediated, agent-based scientific economy_. In such a world, *experimental information becomes a tradeable commodity, and price mechanisms replace slow institutional coordination*. *Markets could form to support the scientific enterprise*, such as prediction markets informing grantmakers about technologies on the horizon, bounty markets directing resources toward unsolved problems, [..] The whole system *runs continuously, at speeds no human institution could match*. \smallskip
+
+# - Agents would interact directly, exchanging data, hypotheses, and compute time through microtransactions. *The whole system runs continuously, at speeds no human institution could match*, but is guided by human judgment about which breakthroughs merit large bounties, and which questions require framing that machines cannot yet provide.
+# - _If we get all this right, within a generation, the diseases that today kill millions—like cardiovascular failures, neurodegenerations, and cancers—may yield one by one to instruments we are now starting to build._
+The science of the coming decades could _produce knowledge that no single person fully grasps, verified by systems that no single person fully audits,_ yet more reliable than anything we have built before. We urgently need to begin preparing for this AI-enabled future, by building the institutions, incentive structures, and information systems that _let us trust what we cannot individually comprehend and steer what we cannot fully predict_.
+#+latex: \end{overlayarea}}
+
+** Last "fallacies"
+#+latex: \vspace{-.6em}\small\begin{flushleft}\em
+Technology\vspace{-.9em}
+- has *impacts* (both positive and negative) that are *very unevenly distributed* (spatially, socially, etc.)
+  # The ones who primarily reap the benefits are not those who suffer too many of the consequences
+- *reflects the values and worldviews* of those who (have the means) to invent and deploy it, without consultation with others
+- is *designed and deployed largely outside democratic control*, while it tends to amplify inequalities (social, power dynamics, environmental)\smallskip
+
+The prevailing discourse on technology and society give us a sense of inevitability and powerlessness, but this *discourse is based on myths that need to be debunked*:\vspace{-.9em}
+- *Technological determinism* \vspace{-.3em}
+- The supposed necessity of *technocracy* \vspace{-.3em}
+- *Unintended/unforeseen consequences* \vspace{-.3em}
+#+latex: \begin{flushright}\small -- \textbf{Jasanoff}, \emph{The Ethics of Invention}, 2016\end{flushright}\pause
+#+latex: \end{flushleft}
+
+The question is not so much whether a such or such use is convenient or \rlap{not,}\newline but rather *whether we want to contribute to this system and the world it \rlap{shapes}*
+
+# In the end, we need both to learn to "live with AI" and "oppose to it"
+
+** What do we do next ?
+\small
+It is sad that *Taylorism* and *proletarianization* had to eventually affect even state intellectuals before they would care about the problem. Yet, [[https://actionnetwork.org/events/academia-under-attack-how-do-we-speak-up-and-organize][Academia under attack - How do we speak up and organize?]]
+
+Complaining about this and conscientious objection $\ne$ *reactionary* movement. It is merely opening the debate about:
+- The ongoing [[https://arxiv.org/pdf/2610.27251][Enclosure of the Scientific Commons]]
+- How to escape a *Radical Monopoly* and respect  others' autonomy and right to do without?
+- Proposing a *new social contract for science* (what is the purpose of a scientist?)
+  # - À quoi/qui on sert ? Apporter une expertise pour aider à la décision ? Empouvoirement des gens ?
+
+\vspace{-1cm}
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .7
+:END:
+\vspace{1cm}
+
+In 2003: Let's Save Research ([[https://fr.wikipedia.org/wiki/Sauvons_la_recherche][Sauvons la recherche]])... of what? Liberal reforms? Herself?\medskip
+
+I recommend reading /Une autre science est possible/, Isabelle Stengers, 2013.
+
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .3
+:END:
+#+latex: \includegraphics[width=\linewidth]{images/une_autre_science_est_possible.jpg}\vspace{-3cm}
+* The Kratsios doctrine                                            :noexport:
+** Merton's Norms (1942): /The Sociology of Science/
+# Fondateur de la 4S (Society for Social Studies of Science)
+/This is the behavior observed in the scientific community/:
+1. *Communality* (before communism): /Nullius in Verba/ (Take no one's word). Science means never having to say "trust me" 
+   - No secrecy, open communication is key
+   - All scientists should have common ownership of scientific goods (intellectual property), to promote collective collaboration;
+     # secrecy is the opposite of this norm.
+   - We say “Newton's law” to remember that Newton made the original
+     discovery, but not because he has any property of this law.
+     # - [[https://www.collabra.org/articles/10.1525/collabra.74/][Quality uncertainty erodes trust in science]]
+2. *Universalism*: Sientific validity is independent of the sociopolitical status/personal attributes of its participants
+   (origin, gender, sexuality, religion\dots)\egroup.
+3. *Disinterestedness*: Scientific institutions act for the benefit of a common scientific enterprise (finding the truth), rather than for
+   the personal gain of individuals within them.
+4. *Organized Skepticism*: Scientific claims should be exposed to critical scrutiny before being accepted: both in methodology and institutional codes of conduct.
+   - verify other's claims, nothing is sacred
+
+#+BEGIN_CENTER
+These are our *modern values/myths*...
+#+END_CENTER
+
+Le contexte de rédaction de l'article est important : en 1942, les intellectuels scrutent l’Allemagne et sa manipulation de la science par les nazis. Merton cherche à sauver la science de ces dévoiements idéologiques : c’est un texte sur l’autonomie de la science. Il s'agit alors d'identifier les critères qu'il est important de mettre en avant pour garantir l’autonomie de la science. 
+** /Science a new Golden Age/, an answer to /Science, the Endles Frontier/
+Rédigé en 1946 par *Vannevar Bush* (directeur de thèse de Shannon, un des pionniers du Web, /As We May Think/ en 1945), conseiller de Truman
+et Roosevelt:
+# https://www.nature.com/articles/466922a
+#  the document distilled the lessons of wartime into proposals for subsequent federal support of science lthough its bold recommendations were only partly implemented, the document is ripe for reappraisal today: it marked the beginning of modern science policy. 
+- Internationalisme humaniste
+- Nécessité d'une science ouverte financée par l'état
+  # makes the case that scientific progress is necessary to a nation’s health, security, and prosperity
+  # scientific progress and public well-being alike depend on the successful symbiosis between science and government
+- Articulation basic/pure and appplied research
+  # he broadened the meaning of the phrase 'basic research'. In using it to refer simultaneously to the demands of policy-makers for practical innovation and to the interests of scientists in curiosity-driven enquiry, he satisfied both sectors.
+  # With its inherent inscrutability, Bush's 'basic' research descriptor helped to secure a pragmatic compromise between scientists and politicians. The concepts of 'pure' and 'fundamental' research had long presented a narrow view of science in terms of benefits only to scientists. By contrast, basic research could be carried out for curiosity's sake — satisfying scientists — and could meet national needs, pleasing the politicians
+- Création puis direction de la NSF
+# Des limitations, revisites:
+#    https://press.princeton.edu/books/hardcover/9780691186627/science-the-endless-frontier
+
+Le document de *Michael Kratsios*, directeur de l’Office of Science and Technology Policy (et ancien Chief Financial Officer de Clarium Capital de Peter Thiel), joue sur les passions tristes et entend réorganiser une science au service de la souveraineté américaine et de sa domination.
+
+- Nationalisme "mécanique"
+- Technosolutionnisme et accélérationisme
+- Dérégulation à outrance
+- Une réthorique populiste MAGA glaçante
+
+Il est néénmoins nécessaire de lire ce document en faisant "abstraction" de l'idéologie du [[https://theconversation.com/les-etats-unis-vers-un-national-capitalisme-autoritaire-245250][National Capitalisme (Autoritaire)]], et de l'ancrage dans les différentes formes de capitalisme (néolibéral, surveillance, de la finitude).
+
+[[https://www.whitehouse.gov/releases/2026/10/us-leads-international-coalition-to-endorse-kyoto-vision-for-a-golden-age-of-science/][16 countries endorsed the Kyoto Vision for a Golden Age of Science. The joint declaration reflects a shared ambition  to renew and strengthen our science ecosystems and usher in a golden age of discovery and prosperity.]] (Oct 2026)
+** La Mission Genesis (Nov. 2025)
+L'infrastructure des National Labs et des AI Companies travaillant de concert pour faire de la closed-loop research dans des A-labs
+
+          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_11-49.png]]          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_11-58.png]]          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_12-04.png]]          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_12-08.png]]
+          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_12-29.png]]          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_12-36.png]]          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_12-57.png]]
+          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_13-08.png]]          [[file:org-roam/data/74/a21edb-2ef1-4217-b7bc-b140a1cfc1b7/genesis_13-26.png]]
+
+          La conclusion annonce la couleur: *with more compute and parallel agents, a lab's annual output becomes auditable in weeks*. Au moins, l'objectif est clair, et comment y parvenir aussi... C'est la puissance le facteur limitant, pas la terre ni le capital (https://www.globaldatacenterhub.com/p/power-is-the-moat-how-gigawatt-data).
+
+          *Operating in closed loop*, AI systems can identify which measurements will yield the most information and adjust course in real time, as experimentation scales up by orders of magnitude. If we get this right, *AI will accelerate every stage of the scientific process*. It will *help identify the most impactful questions*, generating hypotheses that would never occur to researchers constrained by their training and field. It will *design experiments, optimize protocols, and anticipate pitfalls* based on the full shared record of prior work. It will *analyze data* at scales far exceeding what is currently possible and predict behaviors in complex systems that were previously impenetrable to mathematical modeling, from large-scale brain dynamics to long-range weather patterns. *It will accelerate how scientific results are communicated and validated, breaking the constraining form of the scientific paper*. And increasingly, it will participate in the engineering work that translates scientific discoveries into *deployable technologies*.
+** Gold Standard Science et la Reproductibilité
+- *Gold standard science*:
+  - Every false result can mislead subsequent researchers, creating cascading failures throughout the enterprise. Increased scientific productivity will not mean anything if the underlying findings are false.
+  - The order establishes principles to govern all federally funded research: reproducibility; transparency; communication of error and uncertainty; collaboration across disciplines; skepticism of assumptions; falsifiability of hypotheses; unbiased peer review; acceptance of negative results; and freedom from conflicts of interest.
+  - *Researchers are now burdened with reviewing nonsensical AI-generated submissions while rebutting low-quality AI-generated reviews of their own work*. Other fields will follow the same trajectory. The Genesis Mission is building a science generator with *instruments capable of producing scientific discovery at an unprecedented scale*. *To sustain progress, we must also build its necessary counterpart: a verifier equal in rigor and scale*.
+  - The result should be *a verification system* that is not occasional but *continuous, low-cost, and commensurate with the scale of discovery* we are now capable of producing.
+
+Une Gold Standard motivée par la crise de la reproductibilité mais qui permet surtout de délégitimter/dégager les SHS et les sciences du climat: https://www.science.org/content/article/what-does-trump-s-call-gold-standard-science-really-mean
+** Concentrons les financements
+- At its core, our challenge is that *scientific research involves private information that funders cannot directly observe*. Peer review emerged as one solution to this information problem, but while *peer review* has a long and time-honored history of distinguishing good science from bad, it *struggles to distinguish the exceptional from the merely good*.
+- Furthermore, *reliability is low*, and multiple reviewers rating the same NIH proposal *frequently reach contradictory conclusions* about the credibility of the science. A failed experiment invites Congressional scrutiny, whereas continuing the mediocre status quo draws little attention. *The review panel thus serves as a convenient liability shield, allowing decisions to be attributed to “the scientific community” rather than to any individual who might be held accountable*. \to golden tickets, prize challenges, speculative mechanisms, portfolio-based approach, etc.
+** Achevons le système de publication 
+- *Researchers are now burdened with reviewing nonsensical AI-generated submissions while rebutting low-quality AI-generated reviews of their own work*. Other fields will follow the same trajectory. The Genesis Mission is building a science generator with *instruments capable of producing scientific discovery at an unprecedented scale*. *To sustain progress, we must also build its necessary counterpart: a verifier equal in rigor and scale*.
+- A small number of anonymous, *unpaid reviewers who may have vested interests, limited expertise, or simply not enough time, determine what counts as legitimate science*. The format rewards polished narratives over honest accounts of the research process. Null findings, failed experiments, methodological details, and the *true rationale behind research choices rarely reach publication*. *These challenges will only sharpen with AI-enabled science*. *When anyone can generate plausible-looking research at industrial scale, the current metrics for evaluating scientific productivity, like papers published, citations accumulated, and impact factors achieved*, will all fall to Goodhart’s Law as gameable targets.
+** Dérégulons, vive le marché et l'investissement à risque
+ - *Unleashing innovation*: ouin ouin, *la régulation, les normes environnementales et les consultations publiques*. On a inventé le nucléaire mais c'est les autres nations qui en ont profité.
+ - We have moved to break the logjam entirely because the stakes are so high, driven by energy demands across America’s AI and manufacturing industries. [..] *The best of American innovation has always been characterized by permissionless experimentation, the freedom to build, test, fail, and try again without asking leave at every step*. A permissionless approach to innovation does not mean the reckless development of technology. Prudence in broad deployment is wise, and it is the foundation of society’s trust in our technologies (haha). *Our goal should be to dismantle the procedural obstacles that prevent American knowledge from becoming American technology*, while maintaining genuine accountability for results.
+
+** Un modèle de gouvernance ultra-libéral et deshumanisé (Automated Labs et IA agentique)
+- Encode results, runs, hypothesis in the *blockchain*, linking to its creator for more *granular credit attribution*. New modes of financial transaction for scientific knowledge: *direct resources toward problems based on the wisdom of crowds rather than committee review*, potentially faster and more effectively. These pieces lay the foundation for *a continuous, market-mediated, agent-based scientific economy*. In such a world, *experimental information becomes a tradeable commodity, and price mechanisms replace slow institutional coordination*. *Markets could form to support the scientific enterprise*, such as prediction markets informing grantmakers about technologies on the horizon, bounty markets directing resources toward unsolved problems, and reputation markets tracking which agents produce reliable results.
+- Agents would interact directly, exchanging data, hypotheses, and compute time through microtransactions. *The whole system runs continuously, at speeds no human institution could match*, but is guided by human judgment about which breakthroughs merit large bounties, and which questions require framing that machines cannot yet provide.
+- _If we get all this right, within a generation, the diseases that today kill millions—like cardiovascular failures, neurodegenerations, and cancers—may yield one by one to instruments we are now starting to build._
+- *The science of the coming decades could produce knowledge that no single person fully grasps, verified by systems that no single person fully audits, yet more reliable than anything we have built before.* We urgently need to begin preparing for this AI-enabled future, by *building the institutions, incentive structures, and information systems that let us trust what we cannot individually comprehend and steer what we cannot fully predict*.
+
+** Un déploiement de l'IAg soigneusement organisé
+- [[https://simons.berkeley.edu/AITCSreport?inline=][AI and TCS: The Next Six Months]] : Recommanded actions
+  1. Standardized AI methodology section
+  2. Tracing the Lineage of AI-Generated Ideas
+  3. TCS conference rules and norms (AI ok for review)
+  4. arXiv Posting with Submissions
+  5. Video Talks with Submissions
+  6. etc.
+  Un effort concerté pour imposer ces normes en informatique théorique dans les six prochains mois" \to *autorisation d'utiliser des LLMs pour la relecture par les pairs* et *dépôt obligatoire sur arXiv pour contourner les problèmes de confidentialité liés aux LLMs*
+- STOC vient d'autoriser l'utilisation de LLMs à tous les étages du travail académique (rédaction *et* relecture par les pairs). Pareil à NIPS et ICML.
+  - Ces comités avec prédominance de chercheurs d'institutions ou de boîtes américaines, un forte présence de chercheurs affiliés à ou financés par des boîtes d'IA ou des GAFAM ([[https://ok.hypotheses.org/7667][Guillaume Munch-Maccagnoni]]).
+- Une tentative de "régulation" des conférences pourrie par les conflits d'intérêts et qui renforce l'*effet de club*
+  - Pas plus d'un papier soumis si les auteurs ne sont pas déjà reconnus dans la communauté
+  - Pas plus de 20 auteurs pour les auteurs établis
+
+** Un cadrage dépolitisé sous couvert de neutralité de la technique
+#+begin_quote
+    At the same time, the use of such technologies, especially when in their infancy, introduces significant risks, including the *risk of text and idea plagiarism, the potential for factual inaccuracies, fabricated or unverifiable research artifacts and citations, and the unintentional propagation of bias*. These concerns raise questions about transparency, attribution, trust in scientific results, and the integrity of the scholarly record, underscoring the need for clear standards and responsible use of these technologies.
+
+    However, _as with the use of any technology, especially new technology, it is incumbent upon the user of that technology to ensure its responsible use, and to be accountable for the misuse of that technology._
+    
+    \scriptsize
+    Rather than attempt to limit the use of Artificial Intelligence (AI) to conduct research [..] this updated Policy attempts to set clear expectations for their responsible use, as follows:
+
+    - When using Artificial Intelligence to conduct research (design and methodology o, creation and selection of data sources, designing experiments, generation and collection of data, coding, implementing models, running simulations, data analysis,
+      testing, validating results, deploying software, archiving data and code for reproducibility), the specific use(s) of *AI tools
+      must be described in detail in the methods section of the Work*. When using Artificial Intelligence to assist with writing an ACM
+      submission, ACM no longer requires the disclosure of information regarding the use of AI.
+      
+    \flushright -- [[https://www.acm.org/publications/policies/new-acm-policy-on-authorship][ACM Policy on Authorship (Updated on May 14, 2026)]]
+#+end_quote
+
+#+begin_quote
+   Guns don't kill people, people kill people
+   
+   \flushright  -- National Rifle Association
+#+end_quote
+
+* Toward a Responsible Science                                     :noexport:
+** Three pillars
+# https://drive.google.com/file/d/15zfLUiWTgk390lyU6DGciNnwnVG-4Fr8/view
+# https://www.cnrs.fr/fr/ethique-deontologie-integrite-scientifique-et-lancement-dalerte
+[[https://www.hceres.fr/fr/office-francais-de-lintegrite-scientifique-ofis][HCERES OFIS]], [[https://comite-ethique.cnrs.fr/][CNRS COMETS]], [[https://www.inria.fr/fr/comite-operationnel-devaluation-des-risques-legaux-et-ethiques][Inria COERLE]], [[http://cerna-ethics-allistene.org/][CERNA]]
+
+1. \textbf{Ethics}
+   - Deep questions raised by science progress on *society*; *Moral values* motivating our acts and their consequences.
+   - Regular discussions, connection with society. [COMETS/COERLE/...]
+   - *Retrospective* [law, approval] vs *prospective* view
+2. \textbf{Scientific Integrity}
+   - Rules governing *research practices*. *Code of conduct* for *trustable*
+     research. Domain dependant.
+   - Universal, */soft law/ professional code*. [Scientific integrity/whistleblowers referent]
+3. \textbf{Deontology}
+   - *Le Pors 1983 rév. 2016*: "/Le fonctionnaire exerce ses fonctions avec dignité, impartialité, intégrité et probité/"
+     - Independence, equity, private activities, ... of *civil servants*
+     - Conflicts of interest, connection w. industry, harassment, intellectual property, ...
+   - Law, deontology referent
+** Law evolution (in France)
+- \textbf{2015}: EU puts forward as a priorities the opening of science, of
+  innovation and openness to the world. *Societal science*
+- \textbf{2016}: Doctoral training on ethics and scientific integrity is 
+  [[https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000032587086/][mandatory]] (doctoral schools)
+  - Related to the [[https://cache.media.enseignementsup-recherche.gouv.fr/file/Actus/84/2/Rapport_Corvol_29-06-2016_601842.pdf][Corvol report]] (*Bilan et propositions de mise en œuvre de la charte nationale d'intégrité scientifique*)
+- \textbf{2018}: National Plan for Open science 
+  - open access (HAL) and  open data (FAIR)
+  - sustainable and international movement
+- \textbf{2021}: 2nd National Plan for Open science 
+  - 100% open access data by 2030
+  - open source, open science = new norm
+- \textbf{2022}: [[https://www.hceres.fr/fr/actualites/lofis-decrypte-le-nouveau-serment-doctoral-dintegrite-scientifique-dans-une-fiche][the +Hippocratic+ PhD Oath]]
+
+#+begin_quote
+\scriptsize In the presence of my peers. Having completed my doctorate in [discipline], and having thus practiced, in my quest for knowledge, the exercise of a demanding scientific research, cultivating intellectual rigor, ethical reflexivity and respect for the principles of scientific integrity, I commit myself, for what will depend on me, in the continuation of my professional career, whatever the sector or the field of activity, to maintain an honest conduct in my relationship to knowledge, my methods and my results. 
+#+end_quote
+
+** Content
+\tableofcontents
+* Deontology                                                       :noexport:
+** Deontology  ([[https://www.cnrs.fr/sites/default/files/pdf/Charte%20de%20d%C3%A9ontologie.pdf][charte de déontologie du CNRS]])
+# L’intégrité, la probité, la neutralité, la laïcité, le secret professionnel, l’indépendance de chercheurs, l’obéissance
+# hiérarchique, le cumul des fonctions ou encore le conflit d’intérêt.
+
+
+- Obligation de dignité :: +violent behavior+, +offensive and inappropriate comments, insults+; +hostile/degrading/humiliating environment,+...
+- Obligation de probité et d'intégrité :: +using your position to obtain personal benefit+, +using public resources or funds for your
+  own+, +favoring relatives+, +getting someone else's credit+ (honest and disinterested engagement)
+- Obligation d'impartialité :: treat anyone in a fair and objective way (+bias+, +partisan considerations+, ...)
+- Obligation de neutralité :: behavior and engagement should not depend on political/philosophical/religious opinions.
+  - \small No conflict with freedom of speech and critical thoughts
+  - \small No discrimination based on origin, sex, identity, age, family situation, physical appearance, religion, ...
+- Obligation de secret/discretion professionnel :: confidential data, economic and industrial espionage
+- Obligation d'exécution des fonctions et d'obéissance hiérarchique :: 
+
+** Conflict of Interest
+# https://quoidansmonassiette.fr/conflits-dinterets-comment-les-financements-dune-etude-scientifique-pourraient-influencer-les-resultats/
+- Industry lobby :: (tobacco, sugar, oil, chemistry) may fund your
+  research so that you give the conclusions they like \dots \newline
+  or study alternative explanations, etc.
+  - [[https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0040005][Relationship between Funding Source and Conclusion among]] [[https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0040005][Nutrition-Related Scientific Articles]]
+  - Known as the [[https://en.wikipedia.org/wiki/Funding_bias][Funding bias]]  \pause\vspace{-.5cm}
+- Greenpeace, anti-GMO, anti-4|5G lobby :: \hfill\includegraphics[height=2cm]{images/seralini.jpg}
+  - [[https://criigen.org/bilan-a-deux-ans-etude-de-toxicite-chronique-de-seralini-al-une-decouverte-scientifique-aux-impacts-reglementaires-et-politiques-sans-precedent/][Long-term toxicity of Roundup-tolerant GMO on rats]] by [[https://fr.wikipedia.org/wiki/Gilles-%C3%89ric_S%C3%A9ralini][Séralini et al.]]
+
+#+begin_center
+*Super hard and sensitive topics. I wouldn't take position.*\pause
+#+end_center
+
+An other completely different example:
+
+[[https://cacm.acm.org/magazines/2021/6/252840-collusion-rings-threaten-the-integrity-of-computer-science-research/fulltext][Collusion Rings Threaten the Integrity of Computer Science Research]]
+** Bullying and Sexual Harassment 
+Surprisingly present despite a high level of education $\frowny$
+
+- 2016 ::  Jane Willenbring filed a Title IX complaint of sexual harassment against her adviser. Released the day after the New York Times story of Harvey Weinstein's alleged sexual assault and harassment. *#MeToo*
+
+#+begin_center
+\includegraphics[height=3cm]{images/picture_a_scientist.jpg}
+[[https://en.wikipedia.org/wiki/Picture_a_Scientist][https://en.wikipedia.org/wiki/Picture_a_Scientist]]
+#+end_center
+
+** Recent public harassment example: D. Raoult vs. E. Bik
+# https://www.quebecscience.qc.ca/edito/protection-fraude-scientifique/
+# - https://www.lemonde.fr/politique/article/2021/09/03/macron-raoult-un-an-et-demi-de-compagnonnage_6093277_823448.html
+# https://www.lemonde.fr/blog/huet/2021/09/24/le-comite-dethique-du-cnrs-accuse-didier-raoult/
+
+Bik pointed many flaws on *PubPeer* in Raoult's articles
+
+Raoult and his supporters answer with *intimidation and threats* on social media, *lawsuits*\medskip
+
+#+begin_quote
+    She is a fake expert, a charlatan, and she is paid off. A bunch of
+    nonsense, tantamount to murder. Now she is trying to stop Parkinson's,
+    What a disgusting person
+#+end_quote
+
+Raoult accuses the PubPeer admin, Boris Barbour, of complicity
+
+COMETS finally takes [[https://comite-ethique.cnrs.fr/wp-content/uploads/2021/09/AVIS-2021-42.pdf][position]] \medskip
+#+begin_quote
+  Ces procédés relèvent de stratégies d’intimidation inadmissibles. Le COMETS tient à faire part de son inquiétude face à de telles pratiques qu’il convient de condamner fermement. Au-delà, le COMETS déplore la judiciarisation progressive des questions d’intégrité dans la recherche qui relèvent avant tout d’une expertise et d’une autorité scientifiques.
+#+end_quote
+* Ethic Regulation                                                 :noexport:
+** Credits & Acknowledgments
+This whole part is stolen from *Carole Peyrin*'s presentation:
+- https://pod.univ-lille.fr/video/16631-s12-histoire-de-lethique-de-la-recherche/
+- https://pod.univ-lille.fr/video/16633-s14-les-fondamentaux-de-lethique-de-la-recherchemp4/
+** Tuskegee Syphilis study
+- 1932 -- 1972 :: US Public Health Service (PHS) and the Centers for Disease Control and Prevention (CDC) conduct a study on a group of nearly 400 African Americans with syphilis.
+  #+begin_center
+  /Observe the effects of the disease when untreated/  \medskip
+  #+end_center
+
+#+latex: \centerline{\includegraphics[width=.8\linewidth]{images/carole_peyrin/Tuskegee-syphilis-experiment-test-subjects.png}}
+** Tuskegee Syphilis study
+#+begin_export latex
+\begin{overlayarea}{\linewidth}{0mm}
+  \vspace{-2cm}
+  \hbox{\hspace{.8\linewidth}\includegraphics[width=.3\linewidth]{images/carole_peyrin/tuskegee.jpg}}
+\end{overlayarea}\vspace{.5cm}
+#+end_export
+- 1932 :: enroll 600 impoverished African-American sharecroppers
+  - 399 with latent syphilis, 201 uninfected for the control group
+  - promised medical care
+  - never informed of their disease, placebo disguised as bad blood treatment
+- 1943-1947 :: penicilin has become the standard treatment for syphilis 
+  - free physical examinations at Tuskegee University,
+  - free rides to and from the clinic, hot meals on examination days
+  - autopsy agreements in return for funeral benefits
+- 1972 :: leak to the press
+  - 28 died directly from syphilis, 100 from complications, 40 wives infected, 19 children born with congenital syphilis
+- 1997 :: Public apology from President Clinton
+** Unethical clinical studies
+- No *free and informed consent*
+  - Concealment: hide information on disease and risks
+  - Deception: fraudulent medical care
+  - Influence: money incitation, friendly nurse, military exemption
+  - Concealment: hide the cure\bigskip
+
+- \textbf{1966} : [[https://en.wikipedia.org/wiki/Henry_K._Beecher][Henri Beacher]], /Ethics and Clinical Research/, New England Journal of Medicine. 
+  - 22 examples of unethical clinical research that risked patients' lives
+** Ethical regulation
+- 1946-1947 :: Nazi doctor's trial and Nuremberg Code on Human Research
+  - free and informed consent should be the norm
+  # legal document, not a code of conduct
+- 1964 :: Helsinki declaration (code of conduct)
+  - Need for free and informed consent
+- 1975 :: Helsinki II
+  - Mandatory free and informed consent
+  - Ethical board pre-approval
+  - Should the research be unethical, no publication
+** Social sciences: gay anonymous relations
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .7
+:END:
+- Laud Humphreys, sociology, wants to study/explain such motivation
+  - /Tearoom Trade: Impersonal Sex in Public Places/ (1970)
+  - Huge risk for such persons (fee, reputation, etc.)
+- Masquerades as a voyeur, Topological/temporal study
+  - Detailed diagrams and maps of tearoom \bigskip
+
+- No consent, tracked down names and addresses through license plate numbers
+- Interviewed later the men in their homes in disguise and under false pretenses
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .3
+:END:
+#+latex: \includegraphics[width=\linewidth]{images/carole_peyrin/tearoom.jpg}
+
+** Ethical regulation 2
+- 1946-1947 :: Nuremberg Code
+- 1964 :: Helsinki declaration
+- 1975 :: Helsinki II declaration
+- 1981 :: US [[https://en.wikipedia.org/wiki/Common_Rule][Common rule]] (biomedical and behavioral research involving
+  human subjects), for federally funded research 
+- 1988 :: Loi Huriet in France (medical research)
+  - Ethical board pre-approval required for any biomedical research
+  - What about SHS and ICST ?
+- 2009-2012 :: Loi Jardé /recherches impliquant la personne humaine/
+- 2016-2018 :: Revision of the Common rule
+  - [[https://cacm.acm.org/magazines/2016/7/204018-big-data-analytics-and-revision-of-the-common-rule/fulltext][Big Data Analytics and revision of the commun rule]]
+
+All this is mostly related the risk for *human subjects*
+** Do Artifacts have Politics? (Langon Winer)
+\small\vspace{.3em}
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .7
+:END:
+\small
+#+latex: \href{https://www.plantsciences.ucdavis.edu/news/how-mechanical-tomato-harvester-prompted-food-movement}{\alert{UC Davis, 1945}}:
+Plant breeder Jack Hanna and engineer Coby Lorenzen,
+team up to invent a machine that could mechanically harvest tomatoes,
+no one thought they could do it.\vspace{-.5em}
+
+- When they started, it was cheap and efficient to pay (Mexican) farm
+  laborers\vspace{-.5em}
+- Huge 50,000$ machines but reduction by 5-7$ per ton compared to
+  hand-harvesting
+  
+*Consequences*: increase in tons of \rlap{tomatoes but}\vspace{-.5em}
+- Required "hard" tomatoes \rlap{(de-stemmed hybrid vf-145)}\vspace{-.5em}
+- Lead to economic concentration (no more small farms, from 4,000
+  growers in 1960 to 600 in 1973)\vspace{-.5em}
+- Supression of 2/3 of the jobs in the tomato industry over \rlap{30 years}
+
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .3
+:END:
+\small
+#+latex: \includegraphics[width=\linewidth]{images/Harvest-by-hand-prior-to-automation-Tomato.jpg}
+#+latex: \includegraphics[width=\linewidth]{images/Hanna-Lorenzen-Prototype-Tomato.jpg}
+#+latex: \href{https://www.youtube.com/watch?v=l4Dc6QNWiIs}{\includegraphics[width=\linewidth]{images/tomato-harvester.jpg}}
+
+***                                                       :B_ignoreheading:
+:PROPERTIES:
+:BEAMER_env: ignoreheading
+:END:
+\vspace{-.3em}
+
+*1979-1989*: Law suits against UC Davis arguing that tax money is spent
+on projects favoring a handful of private interests to the detriment
+of small farmers, consumers, etc. University denied arguing
+/it would require elimination of all research with any potential practical 
+application./
+** What about /consequences/ of Science on Society ?
+\small
+Technologies have political consequences that transcend the simple
+categories of "intended" and "unintended".
+
+*Is this research/technology worth developing?* \vspace{-.4em}
+- Nuclear power, genetic engineering and GMOs, animal testing, spaceships, ...\vspace{-0.5em}
+In *computer science*:\vspace{-.4em}
+- Social Networks and recommendation systems
+- Facial/voice recognition
+- 5G/6G, autonomous cars, ...
+- Recent AI developments
+  - DALL-E (OpenAI), StableDiffusion, [[https://the-decoder.com/ai-artwork-wins-art-competition-and-artists-are-upset/][MidJourney]] (08/22)
+  - 11/22 [[https://ai.facebook.com/blog/cicero-ai-negotiates-persuades-and-cooperates-with-people/][Cicero]] (Meta) and ChatGPT 
+
+This is cool and exciting, but can *scientific curiosity* justify any
+research?\vspace{-0.5em}
+
+Let's keep in mind that it is common that a technological deck has
+been stacked long in advance to favor certain social interests, and
+that some people were bound to receive a better hand than others.
+* Scientific Integrity (Data)                                      :noexport:
+** Scientific Misconduct
+From [[https://en.wikipedia.org/wiki/Scientific_misconduct][https://en.wikipedia.org/wiki/Scientific_misconduct]]
+- Danish definition :: /Intention/ or /gross negligence/ leading to
+  *fabrication* of the scientific message or a *false credit* or emphasis
+  given to a scientist
+- Swedish definition :: /Intentional/ distortion of the research
+  process by *fabrication* of data, text, hypothesis, or methods *from
+  another researcher*'s manuscript form or publication; or *distortion*
+  of the research process in other ways
+- US NSF definition :: Scientific misconduct revolves around the three following issues:
+  1. *fabrication* (completely made up results).
+  2. *falsification* (you obtain result and change them)
+  3. *plagiarism* (stealing someone else's sentence or idea without giving credit)
+** Data fabrication Examples
+#+LaTeX: \hbox{\hspace{-.08\linewidth}\begin{overlayarea}{1.15\linewidth}{8cm}\vspace{-.3cm}\small
+
+- [[https://en.wikipedia.org/wiki/Dong-Pyou_Han][Dong-Pyou Han]] :: Assistant professor, Biomedical
+   sciences, Iowa State University, 2013\footnotesize
+
+  /*Falsified blood results* to make it appear as though a vaccine exhibited anti-HIV activity/
+  - Han and his team received
+    #+LaTeX: $\approx \$19$ million from NIH
+  - _*1 retracted publication*_ and *resignation* of university. Sentenced
+    in 2015 to *57 months imprisonment* for fabricating and falsifying
+    data in HIV vaccine trials.
+    #+LaTeX: \alert{$\$7.2$ million!}\pause
+  \normalsize
+- [[https://en.wikipedia.org/wiki/Diederik_Stapel][Diederik Stapel]] :: Professor, Social Psychology, Univ. Tilburg, 2011
+  # https://en.wikipedia.org/wiki/Diederik_Stapel#Scientific_misconduct
+  # - /Carnivores are more selfish than vegetarians/, 
+  #+BEGIN_QUOTE
+  \footnotesize
+  I failed as a scientist. I *adapted research data* and *fabricated
+  research*. Not once, but *several times*, not for a short period, but
+  *over a longer period of time*. [..] I am aware of the suffering and
+  sorrow that I caused to my colleagues... I *did not withstand the pressure
+  to score, to publish, the pressure to get better in time*. I wanted
+  too much, too fast. In a system where there are few checks and
+  balances, where people work alone, I took the wrong turn. \hfill _*58 retracted publications*_\pause
+  #+END_QUOTE
+- [[https://en.wikipedia.org/wiki/Brian_Wansink][Brian Wansink]] :: Professor, Psychological Nutrition, Cornell, 2016
+  # https://blogs.sciencemag.org/pipeline/archives/2018/02/26/gotta-be-a-conclusion-in-here-somewhere
+  # - /Mindless Eating/, /Obesity/, /Attractive names sustain increased vegetable intake in schools/
+  #+BEGIN_QUOTE
+  \footnotesize 
+  *I gave her a data set of a self-funded, failed study
+  which had null results*. I said "This cost us a lot of time and our
+  own money to collect. *There's got to be something here we can
+  salvage because it's a cool (rich & unique) data set*." I told her
+  what the analyses should be.
+  [..] Every day she came back with puzzling new results, and *every
+  day we would scratch our heads*, ask "Why," *and come up with another
+  way to reanalyze the data* with yet another set of plausible
+  hypotheses\hfill _*17 retracted publications*_
+  #+END_QUOTE
+#+LaTeX: \end{overlayarea}}
+
+** Data falsification
+#+begin_export latex
+\centering
+
+
+\includegraphics<1>[height=8cm]{images/bik/data_fab1_1.jpg}%
+\includegraphics<2>[height=8cm]{images/bik/data_fab1_2.jpg}%
+\includegraphics<3>[height=8cm]{images/bik/data_fab2_1.jpg}%
+\includegraphics<4>[height=8cm]{images/bik/data_fab2_2.jpg}%
+
+\vspace{-.3cm}\scriptsize
+\only<1-2>{\url{https://twitter.com/MicrobiomDigest/status/1416838153583927304}}%
+\only<3-4>{\url{https://twitter.com/MicrobiomDigest/status/1425477195141636105}}%
+
+#+end_export
+** Photo Manipulation
+#+begin_export latex
+\centering
+
+
+\includegraphics<1>[height=8cm]{images/bik/image_fab1_2.jpg}%
+\includegraphics<2>[height=8cm]{images/bik/image_fab2_1.jpg}%
+\includegraphics<3>[height=8cm]{images/bik/image_fab2_2.jpg}%
+\includegraphics<4>[height=8cm]{images/bik/image_fab3_1.jpg}%
+\includegraphics<5>[height=8cm]{images/bik/image_fab3_2.jpg}%
+\includegraphics<6>[height=8cm]{images/bik/image_fab4_1.jpg}%
+\includegraphics<7>[height=8cm]{images/bik/image_fab5_1.jpg}%
+\includegraphics<8>[height=8cm]{images/bik/image_fab5_2.jpg}%
+
+\vspace{-.3cm}\scriptsize
+\only<1>{\url{https://twitter.com/MicrobiomDigest/status/1476307790494781441}}%
+\only<2-3>{\url{https://twitter.com/MicrobiomDigest/status/1476091603563417603}}%
+\only<4-5>{\url{https://twitter.com/MicrobiomDigest/status/1475898917250207746}}%
+\only<6>{\url{https://twitter.com/MicrobiomDigest/status/1475649414190362625}}%
+\only<7-8>{\url{https://twitter.com/MicrobiomDigest/status/1480660402874638337}}%
+\only<9>{\normalsize Photoshoping used to be a common/requested practice}%
+
+#+end_export
+
+** Going further
+- HARKING :: Hypothesizing After the Results are Known ([[https://en.wikipedia.org/wiki/HARKing][Kerr, 98]]) 
+  #+begin_quote
+    presenting a post hoc hypothesis in the introduction of a research report as if it were an a priori hypothesis
+  #+end_quote
+- P-hacking :: [[https://www.nature.com/articles/s41562-016-0021][A manifesto for reproducible science]]
+  - spurious correlations/multiple comparisons
+  - systematic bias toward shiny results
+    - *overhacking* (hack data until $<0.05$)
+    - *selection bias* (only report the smallest one)
+    - *selective debugging* (change test, look for bugs until $<0.05$)
+    - *publication bias* 
+    - (Bonferroni or other) corrections is super hard to apply
+- Cherry picking and not reporting failed attempts ::  
+
+- Possible Answers ::  
+  - $p<0.0001$ ? No more $p$ values ? [[https://freakonometrics.hypotheses.org/tag/p-value][Freakonometrics]]
+  - Academic journals increasingly shift to *pre-registration* mechanism on platforms like [[https://osf.io/][OSF.io]]
+  - *Meta-analysis* may help reaching a consensus ?
+** Any estimate of the damage ?  
+[[https://soundcloud.com/user-982894834/why-do-researchers-sometimes-cheat-and-what-to-do-about-it][E. Bik]]: Hard to tell but some papers have made a lot of damage.
+
+*Measles Mumps Rubella vaccine causes autism in young children*
+- Wakeﬁeld et al. /Ileal-lymphoid-nodular hyperplasia, nonspeciﬁc colitis, and pervasive developmental disorder in children/. Lancet. 1998. [RETRACTED]
+- "/Despite the small sample size (n=12), the uncontrolled design, and the speculative nature of the conclusions, the paper received wide publicity, and MMR vaccination rates began to drop because parents were concerned about the risk of autism after vaccination./" [[https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3136032/][The MMR vaccine and autism: Sensation]] [[https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3136032/][refutation, retraction, and fraud]] (2011)
+- 12 years of investigation: *Falsified data*
+
+People don't believe in vaccine and Wakefield contributed to that.
+- *HCQ paper* from Didier Raoult has done a lots of damage as well. *Still not retracted*.
+** Collective Response
+[[https://soundcloud.com/user-982894834/why-do-researchers-sometimes-cheat-and-what-to-do-about-it][E. Bik]]: Often many fraudulent papers from the same person. Sad because often little action/response from the journals.
+
+- PubPeer ::  post-publication peer review and whistleblowing platform
+  - Brandon Stell and Boris Barbour (CNRS) in 2012
+  - Allows *anonymous* post-publication; *moderated*
+  - [[https://fr.wikipedia.org/wiki/PubPeer][Position of the CNRS CEO, Antoine Petit]]:
+#+begin_quote
+\small Utiliser un site anonyme pour faire part de ses doutes est une démarche dont j’ai du mal à comprendre le sens scientifique. Chacune et chacun est libre de consulter de tels sites, ou même d’y contribuer. Cela relève de la vie privée. Mais à ce titre, cela ne peut se faire sur le temps de travail ou en mobilisant des moyens appartenant au CNRS. Et une telle démarche ne sera évidemment jamais cautionnée par le CNRS\vspace{-1em}
+#+end_quote
+- Retractration watch :: reports on retractions of scientific papers
+  - As of January 2020, 21 792 items
+  - Separate list of retracted articles that add to misinformation about the pandemic
+* Scientific Integrity (Plagiarism)                                :noexport:
+** Editors requirements
+Last time I submitted an article to ACM TOMACS, I had to testify my paper to:
+- be the *authors' own _original_* work, which has *not* been *previously published elsewhere*
+- not be submitted to more than one journal for consideration (ensuring it is not under *redundant simultaneous* peer
+ review)
+- properly *credit* the meaningful *contributions of co-authors* and *co-researchers*,
+  - be appropriately *placed in the context of prior* and *existing* *research*,
+  - reflect the authors' own research and analysis and do so in a
+    *truthful* and *complete* manner.
+** Is this really plagiarism ?
+The new means of communications have broken down the barriers
+between people and knowledge.
+
+We can access a quasi unlimited amount of information. An utter most
+important skill is the ability to *filter* and *aggregate* information.\pause
+
+- /I've read wikipedia and the description of ... is so good that
+  there is no way I can write anything better/ \\
+  Why not use it ? After all, wikipedia is public domain...
+- /I've read an internal report of a PhD student of the team and his
+  introduction is just what I need/
+- /The figure of this other report is just great so I've used it/
+- /Deadlines came around more quickly than expected, I had to produce
+  something/
+- /I used *ChatGPT* for my introduction so it's an original work/
+People often use terms like "*copying*" and "*borrowing*", which disguises
+the seriousness of the offense.
+** What is plagiarism?
+According to the Merriam-Webster Online Dictionary, to "plagiarize" means:
+- to steal and pass off (the ideas or words of another) as one's own
+- to use (another's production) without crediting the source
+- to commit literary theft
+- to present as new and original an idea or product derived from
+  an existing source.
+\pause
+
+In other words, plagiarism is an act of *fraud*. It involves both
+*stealing* someone else's work and *lying* about it afterward.
+** But can words and ideas really be stolen?
+According to many governmental laws, the answer is yes. All of
+the following are considered plagiarism:
+- \small turning in someone else's work as your own
+- copying words or ideas from someone else without giving credit
+- failing to put a quotation in quotation marks
+- giving incorrect information about the source of a quotation
+- changing words but copying the sentence structure of a source without giving credit
+- copying so many words or ideas from a source that it makes up the majority of your work, whether you give credit or not
+  \normalsize
+  \pause
+
+The fraud is generally more about *lying* about the content of your work than about *dispossessing* someone from something.
+** How to avoid plagiarism?
+Most cases of plagiarism can be avoided, however, by *citing sources*.\medskip
+
+Simply *acknowledging* that certain material has been borrowed, and
+providing your audience with the information necessary to find that
+source, is usually enough to prevent plagiarism.\medskip\pause
+
+That is why I need to confess now that most of previous slides are plain copies from [[http://www.plagiarism.org/][http://www.plagiarism.org/]], just like the
+next slides. $\winkey$
+** Citations
+A "citation" is the way you tell your readers that certain material in
+your work came from another source.
+
+It also gives your readers *the information necessary to find that source* again, including:
+- information about the author
+- the title of the work
+- the name and location of the company that published your copy of the source
+- the date your copy was published
+- the page numbers of the material you are borrowing
+
+URLs are convenient but not perenial
+** Why should I cite sources?
+*Giving credit to the original author* by citing sources is the only way
+to use other people's work without plagiarizing. But there are a
+number of other reasons to cite sources:
+- Citations are extremely helpful to anyone who wants to find
+  out more about your ideas and where they came from
+- Not all sources are good or right -- your own ideas may often be
+  more accurate or interesting than those of your sources. Proper
+  citation will keep you from taking the rap for someone else's bad
+  ideas
+- Citing sources shows the amount of research you've done
+- Citing sources *strengthens your work* by lending outside *support* to
+  your ideas
+
+** Doesn't citing sources make my work seem less original?
+Not at all. On the contrary, citing sources actually helps your reader
+*distinguish* your ideas from those of your sources. This will actually
+*emphasize the originality of your own work*.\bigskip
+
+But do not cite too much things. Only cite the work you have actually
+read!
+** Plagiarism variants
+- Self-plagiarism ::  
+  - Duplicate publication
+  - Text recycling and Copyright infringement \medskip
+  - *Salami-slicing* publication ("least publishable units")
+- Citation plagiarism  :: /willful or negligent failure to appropriately credit other or prior discoverers, so as to give an improper impression of priority/ aka *citation amnesia*, *disregard syndrome*, and *bibliographic negligence*
+
+  \hfill -- From [[https://en.wikipedia.org/wiki/Scientific_misconduct][https://en.wikipedia.org/wiki/Scientific_misconduct]]
+** Authorship, guest authorship, and ghostwriting
+[[https://en.wikipedia.org/wiki/Scientific_misconduct#Authorship_responsibility][Authorship responsibility]] 
+#+begin_quote
+All authors of a scientific publication are expected to have made reasonable attempts to check findings submitted to academic journals for publication. 
+#+end_quote
+- Ghostwriting :: e.g., to hide a conflict of interest
+  - Invisibilization and Silencing (engineers/technicians, young
+    researchers, ...). Yet, quite important for carreer.
+  - What is a *substential contribution* ? 
+- Guest/gift authorship :: to increase publication list
+  - You may actually buy authorship for \approx 10K€\bigskip
+
+- Possible answer ::  [[https://casrai.org/credit/][CRediT – Contributor Roles Taxonomy]]
+** How far can this go ?
+- Article generation :: [[https://pdos.csail.mit.edu/archive/scigen/][SCIgen]]
+  - [[https://hal.archives-ouvertes.fr/hal-03242216][Prevalence of nonsensical algorithmically generated papers]]  [[https://hal.archives-ouvertes.fr/hal-03242216][in the scientific literature]]
+    - /We estimate the prevalence of SCIgen-papers to be 75 per million papers in Information and Computing Sciences/
+    - /Only 19% of the 243 problematic papers were dealt with: formal retraction (12) or silent removal (34)/
+- Detecting ::  
+  - Errors \bgroup\footnotesize([[https://hal.archives-ouvertes.fr/hal-02057036][semi-automated fact-checking of nucleotide sequence reagents]])\egroup
+  - Fraud \bgroup\footnotesize([[https://hal.archives-ouvertes.fr/hal-02057728][the possibility of systematic research fraud targeting under-studied human genes]])\egroup
+- Papermills :: [[https://forbetterscience.com/2020/01/24/the-full-service-paper-mill-and-its-chinese-customers/][The full-service paper mill and its Chinese customers]]
+- "/Predatory/" journals :: [[https://www.nature.com/articles/d41586-019-03759-y][Predatory journals: no definition, no defense]]
+  - Just pay for fake reviews and editorial work
+* Discussion on Research Organization                              :noexport:
+** Is this new ?
+How so? *Why now*? *Why is this important*? What can we do about it?
+\vspace{-1.7em}
+#+BEGIN_CENTER
+   [[http://www.cnrs.fr/fr/pdf/cim/CIM36.pdf][/The Battle against Scientific Fraud/ in the CNRS International
+   Magazine]]
+#+END_CENTER
+#+BEGIN_EXPORT latex
+\vspace{-.2em}
+\begin{columns}
+  \begin{column}{.4\linewidth}
+    \includegraphics[width=.9\linewidth]{images/CNRS_CIM_36_biomed_fraud.png}
+  \end{column}
+  \begin{column}{.6\linewidth}
+    
+    \begin{center}
+      \includegraphics[width=.6\linewidth]{images/CNRS_CIM_36_scientists.pdf}
+    \end{center}
+    \vspace{-1em}
+#+END_EXPORT
+\small \textbf{Galileo} (data fabrication), \textbf{Ptolemy} (plagiarism),
+\textbf{Mendel} (data enhancement), [[http://lascienceenfraude.blogspot.fr/2012/05/limposture-de-pasteur.html][\bf Pasteur]] (rigorous but hid
+failures), ...
+#+BEGIN_EXPORT latex
+    \end{column}
+  \end{columns}
+#+END_EXPORT
+Scientific misconduct is obviously wrong but it's *not new*!
+- \footnotesize Every domain has its black sheep \hfill
+  \alert{\textbullet} The publish or perish pressure is a pain
+** Motivation for cheating
+- Career pressure :: Funding depends on good reputation, which depends on the publication of high-profile scientific papers $\leadsto$ *Publish or perish* 
+- Ease of fabrication :: Results are often difficult to reproduce accurately, being obscured by noise,
+  artifacts, ... *Checking* is hard
+  - \footnotesize  *No incentive* to reproduce/check our own work (afap), nor the work of others (big results!), nor to allow others to check (competition)
+- Monetary Gain :: The most lucrative options for professionals are often selling opinions
+  - \footnotesize Academics are badly paid so a small infringement to the deontology code could help...
+- Power structure :: /solve this or I'll find another postdoc to do the
+  job/
+  - \footnotesize High pressure to deliver and incentive to cheat
+  - \footnotesize Experiments do not always work, cells do not always grow, sometimes it works, sometimes it does not, sometimes it does not work as expected
+
+Quantity matters more than quality, especially when you have to write papers to get a position. 
+
+\centering
+*People are pushed to deliver the impossible*
+** Bibliometry
+Science builds on the ability to *measure*, right ?
+- \small If we could measure the quality of science (scientist, group, lab, universities), we
+  would have a *rational* way of managing budget\normalsize
+
+
+- h-index :: captures both *productivity* and *impact* ([[https://scholar.google.com/citations?hl=fr&user=Ityu1_0AAAAJ][Google Scholar]])
+  - Do you know, [[https://hal.archives-ouvertes.fr/hal-00713564/][Ike Antkare one of the great stars in the]]  [[https://hal.archives-ouvertes.fr/hal-00713564/][scientific firmament]] ?
+  - Game the system: encourages *self-citation*, *reviewer-coerced citation*, which impoverishes scientific communities
+- Conference/journal ranking :: [[http://www.conferenceranks.com/][http://www.conferenceranks.com/]] (CORE, ERA, QUALIS)
+- Shanghai Ranking :: [[https://en.wikipedia.org/wiki/Academic_Ranking_of_World_Universities][Academic Ranking of World Universities]]
+
+
+This is *prescriptive* measurement: e.g., "/one B2/A2 paper every year or a A1 paper every
+two year at least for an academic/"
+
+Hiring committees and research institutes massively sign the  [[https://en.wikipedia.org/wiki/San_Francisco_Declaration_on_Research_Assessment][San
+Francisco Declaration on Research Assessment (DORA, 2012)]]
+** Too much noise is also deleterious
+#+begin_center
+  /Release early, release often/
+#+end_center
+
+- [[https://thegradient.pub/over-optimization-of-academic-publishing-metrics/][Goodhart’s Law: Are Academic Metrics Being Gamed?]] (Fire 2019)
+  - \scriptsize AI: over 1,000 ranked journals ($\times10$ in 15 years)
+  - Shorter papers with increasing self references
+  - More and more papers without any citation\vspace{-.8em}
+  - Sharp increase of the number of new young authors publishing at a much
+    faster rate\normalsize
+    # - Authors: We noticed a sharp increase in the number of new
+    #   authors These new authors are publishing at a much faster rate
+    #   given their career age than they have in previous
+    #   decades. Additionally, the average number of coauthors per
+    #   author considerably increased over time. Lastly, we observed
+    #   that in recent years there has been a growing trend for authors
+    #   to publish more in conferences.
+    # - Papers: We observed that over time, papers became shorter while
+    #   other features, such as titles, abstracts, and author lists,
+    #   became longer. While the number of references and the number of
+    #   self-citations considerably increased, the total number of
+    #   papers without any citations grew rapidly as well.
+    # - Traditional measures (e.g., number of papers, number of
+    #   citations, h-index, and impact factor) have become targets 
+    # - Citation number has become a target for some researchers
+    # - Exponential growth in the number of new researchers who publish
+    #   papers, likely due to career pressures
+- [[https://www.pnas.org/content/118/41/e2021636118][Slowed canonical progress in large fields of science]] 
+  #+begin_quote
+  \scriptsize When the number of papers published per year in a scientific field grows large, *citations flow disproportionately to already well-cited papers*; the list of *most-cited papers ossifies*; *new papers are unlikely to ever become highly cited*, and when they do, it is not through a gradual, cumulative process of attention gathering; and newly published papers become *unlikely to disrupt existing work*
+  #+end_quote
+- Moshe Vardi [[https://twitter.com/vardi/status/1410948462150139906][recently recalled Shannon's 1956 one-page article]] trying to curb the *information theory* hype 
+  #+begin_quote
+  \scriptsize Authors should submit only their best efforts, and these only after careful criticism by themselves and their colleagues. *A few first rate research papers are preferable to a large number that are poorly conceived or half-finished*. The latter are no credit to their writers and a waste of time to their readers.
+  #+end_quote
+
+How serious is reviewing taken [[https://andreas-zeller.info/2021/07/27/Reviewing-across-fields-ICSE-PLDI-CCS.html][really depends on the community]]
+# https://twitter.com/AndreasZeller/status/1420787486629015554?s=09 ?
+** New publication/reviewing modes ?
+[[http://users.cecs.anu.edu.au/~steveb/downloads/pdf/evaluate-toplas-2016.pdf][The Truth, The Whole Truth, and Nothing But the Truth: A Pragmatic]] [[http://users.cecs.anu.edu.au/~steveb/downloads/pdf/evaluate-toplas-2016.pdf][Guide to Assessing Empirical Evaluations]], \textit{TOPLAS} 2016
+  #+LaTeX: \begin{flushright}
+    #+ATTR_LaTeX: :width .6\linewidth :center nil
+    file:images/evaluate-toplas-2016_fig10.pdf
+  #+LaTeX: \end{flushright}
+
+#+BEGIN_EXPORT latex
+\begin{overlayarea}{\linewidth}{0cm}
+  \vspace{-4cm}\pause
+%  \begin{flushright}
+    \includegraphics[height=2.5cm]{images/ReScience-moto-bordered.pdf}
+%  \end{flushright}
+
+\end{overlayarea}\vspace{-1cm}
+#+END_EXPORT
+
+- Open science :: data papers, negative results, small pieces with  https://science-octopus.org/, reproductions, open reviews with
+  [[https://f1000research.com][f1000research]], software papers with JOSS, ...
+
+New sharing modes but beware of [[https://www.nature.com/articles/d41586-021-01824-z][performative reproducibility]] \vspace{-.7em}
+  - \small No one has the time or patience to read a 100-page pre-analysis plan and compare it with the later publication
+  - Need for *robust, sustainable change in underlying cultural values*
+    (knowledge reliability, reward, hiring process, etc.)
+** Deleterious impact of liberal and bureaucratic research management
+In the past: steering of research done by Research institutes
+- 2003 :: ANR (call for proposal, less recurrent budget for labs and institutes)
+- 2007 :: ERC grants (peer-reviewed excellence)
+- 2013 :: HCERES (evaluation of +"academics"+, teams, labs, institutes in France)
+- 2021 :: LPR, +CNU+
+- 2022 :: PEPR (massive funding on strategic topics)
+
+*Short-sighted madness* that does not leave time to the academia
+
+[[https://bmjopen.bmj.com/content/3/5/e002800][On the time spent preparing grant proposals: an observational study]] [[https://bmjopen.bmj.com/content/3/5/e002800][of Australian researchers]]
+* Emacs Setup                                                      :noexport:
+This document has local variables in its postembule, which should
+allow Org-mode (9) to work seamlessly without any setup. If you're
+uncomfortable using such variables, you can safely ignore them at
+startup. Exporting may require that you copy them in your .emacs.
+
+# Local Variables:
+# eval: (require 'ox-extra)
+# eval: (setq org-latex-tables-centered nil)
+# eval: (ox-extras-activate '(ignore-headlines))
+# eval: (setq org-latex-pdf-process '("lualatex -shell-escape -interaction nonstopmode -output-directory %o %f"))
+# End:
