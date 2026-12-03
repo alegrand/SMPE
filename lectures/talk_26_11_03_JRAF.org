@@ -273,12 +273,30 @@ _Tools radically change the world through complex dynamics_\pause\bigskip
 # https://chatonsky.net/pharmakons/
 # C’est ce que Stiegler appelle l’ambivalence constitutive de tout pharmakon. Et c’est cette ambivalence qui appelle, selon lui, une intervention, une pharmacologie.
 ** Framing fallacies
- \vspace{-.5em}
-#+begin_quote
-"This is is just *a tool* that requires a *thoughtful use*"
-#+end_quote
-A *framing* that crushes differences (\emoji{airplane}\emoji{kitchen-knife}\emoji{radioactive}\emoji{hammer}\emoji{spider-web}\emoji{toothbrush}\emoji{robot})
+ \vspace{-1em}
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .74
+:END:
+\bgroup\em "This is is just *a tool* that requires a *thoughtful use*"\egroup
 
+A *framing* that crushes differences (\emoji{airplane}\emoji{kitchen-knife}\emoji{radioactive}\emoji{hammer}\emoji{spider-web}\emoji{toothbrush}\emoji{robot})
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .3
+:END:
+\footnotesize
+[[https://www.terrestres.org/2025/06/28/chatgpt-cest-juste-un-outil/][«ChatGPT, c’est juste un outil!»]]
+
+[[https://www.terrestres.org/2025/06/28/chatgpt-cest-juste-un-outil/][les impensés de la vision]]
+
+[[https://www.terrestres.org/2025/06/28/chatgpt-cest-juste-un-outil/][instrumentale de la technique]]\vspace{-1em}
+
+\flushright -- \textbf{Olivier Lefebvre}, 2025
+***                                                       :B_ignoreheading:
+:PROPERTIES:
+:BEAMER_env: ignoreheading
+:END:
 - What conditions are required for ChatGPT/Claude/... to exist? ::   \footnotesize
   - *Data centers*, telecommunication networks
   - Electronic component manufacturing *plants*, *mines*
@@ -383,14 +401,15 @@ increasingly, it will participate in the engineering work that
 translates scientific discoveries into *deployable technologies*.
 
 ** Achevons le système de publication!
-\small \em
+#+latex: \hbox{\hspace{-.05\linewidth}\begin{overlayarea}{1.1\linewidth}{8cm}\small \em
 
-Researchers are now burdened with *reviewing nonsensical AI-generated submissions* while rebutting *low-quality AI-generated reviews* of their own work. Other fields will follow the same trajectory. *When anyone can generate plausible-looking research at industrial scale, the current metrics for evaluating scientific productivity*, like papers published, citations accumulated, and impact factors achieved, *will all fall* to Goodhart’s Law as gameable targets.
+Researchers are now burdened with *reviewing nonsensical AI-generated submissions* while rebutting *low-quality AI-generated reviews* of their own work. Other fields will follow the same trajectory. *When anyone can generate plausible-looking research at industrial scale, the current metrics for evaluating scientific productivity*, like papers published, citations accumulated, and impact factors achieved, *will all fall* to Goodhart’s Law as gameable targets.\medskip
 
-The Genesis Mission is building a science generator with *instruments capable of producing scientific discovery at an unprecedented scale*. To sustain progress, we must also build its necessary counterpart: *a verifier equal in rigor and scale*.
+The Genesis Mission is building a science generator with *instruments capable of producing scientific discovery at an unprecedented scale*. To sustain progress, we must also build its necessary counterpart: *a verifier equal in rigor and scale*.\medskip
 
-*Gold-standard science* (May 2025): Every false result can mislead subsequent researchers \textnormal{(and AI agents!)}, creating cascading failures throughout the enterprise. Increased scientific productivity will not mean anything if the underlying findings are false. 
+_Gold-standard science_ (May 2025): Every false result can mislead subsequent researchers \textnormal{(and AI agents!)}, creating cascading failures throughout the enterprise. Increased scientific productivity will not mean anything if the underlying findings are false. 
 The order establishes principles to govern all federally funded research: *reproducibility; transparency*; communication of error and uncertainty; *collaboration* across disciplines; *skepticism* of assumptions; *falsifiability* of hypotheses; *unbiased* peer review; acceptance of negative results; and freedom from conflicts of interest.
+#+latex: \end{overlayarea}}
 ** Toward a new AI/Market-based Governance of Science
 #+latex: \hbox{\hspace{-.05\linewidth}\begin{overlayarea}{1.1\linewidth}{8cm}\footnotesize \em
 A small number of anonymous, *unpaid reviewers who may have vested interests, limited expertise, or simply not enough time, determine what counts as legitimate science*. [..]
@@ -403,7 +422,7 @@ Encode results, runs, hypothesis in the *blockchain*, linking to its creator for
 The science of the coming decades could _produce knowledge that no single person fully grasps, verified by systems that no single person fully audits,_ yet more reliable than anything we have built before. We urgently need to begin preparing for this AI-enabled future, by building the institutions, incentive structures, and information systems that _let us trust what we cannot individually comprehend and steer what we cannot fully predict_.
 #+latex: \end{overlayarea}}
 
-** Last "fallacies"
+** Last Myths
 #+latex: \vspace{-.6em}\small\begin{flushleft}\em
 Technology\vspace{-.9em}
 - has *impacts* (both positive and negative) that are *very unevenly distributed* (spatially, socially, etc.)
@@ -411,7 +430,7 @@ Technology\vspace{-.9em}
 - *reflects the values and worldviews* of those who (have the means) to invent and deploy it, without consultation with others
 - is *designed and deployed largely outside democratic control*, while it tends to amplify inequalities (social, power dynamics, environmental)\smallskip
 
-The prevailing discourse on technology and society give us a sense of inevitability and powerlessness, but this *discourse is based on myths that need to be debunked*:\vspace{-.9em}
+The _prevailing discourse_ on technology and society give us a _sense of inevitability and powerlessness_, but this *discourse is based on myths that need to be debunked*:\vspace{-.9em}
 - *Technological determinism* \vspace{-.3em}
 - The supposed necessity of *technocracy* \vspace{-.3em}
 - *Unintended/unforeseen consequences* \vspace{-.3em}
@@ -424,30 +443,35 @@ The question is not so much whether a such or such use is convenient or \rlap{no
 
 ** What do we do next ?
 \small
-It is sad that *Taylorism* and *proletarianization* had to eventually affect even state intellectuals before they would care about the problem. Yet, [[https://actionnetwork.org/events/academia-under-attack-how-do-we-speak-up-and-organize][Academia under attack - How do we speak up and organize?]]
+It is sad that *Taylorism* and *proletarianization* had to eventually affect even state intellectuals before they would care about the problem. Yet, [[https://actionnetwork.org/events/academia-under-attack-how-do-we-speak-up-and-organize][Academia under attack - How do we speak up and organize?]] \smallskip
 
-Complaining about this and conscientious objection $\ne$ *reactionary* movement. It is merely opening the debate about:
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .7
+:END:
+# \vspace{1cm}
+
+In 2003: Let's Save Research ([[https://fr.wikipedia.org/wiki/Sauvons_la_recherche][Sauvons la recherche]])... of what? Liberal reforms? Herself?\smallskip
+
+I recommend reading /Une autre science est possible/, Isabelle Stengers, 2013.\bigskip
+
+Techno-criticism or conscientious objection $\ne$ *reactionary* movement. It is merely opening the debate about:
+***                                                                 :BMCOL:
+:PROPERTIES:
+:BEAMER_col: .25
+:END:
+#+latex: \includegraphics[width=\linewidth]{images/une_autre_science_est_possible.jpg}
+***                                                       :B_ignoreheading:
+:PROPERTIES:
+:BEAMER_env: ignoreheading
+:END:
+
 - The ongoing [[https://arxiv.org/pdf/2610.27251][Enclosure of the Scientific Commons]]
 - How to escape a *Radical Monopoly* and respect  others' autonomy and right to do without?
 - Proposing a *new social contract for science* (what is the purpose of a scientist?)
   # - À quoi/qui on sert ? Apporter une expertise pour aider à la décision ? Empouvoirement des gens ?
 
-\vspace{-1cm}
-***                                                                 :BMCOL:
-:PROPERTIES:
-:BEAMER_col: .7
-:END:
-\vspace{1cm}
 
-In 2003: Let's Save Research ([[https://fr.wikipedia.org/wiki/Sauvons_la_recherche][Sauvons la recherche]])... of what? Liberal reforms? Herself?\medskip
-
-I recommend reading /Une autre science est possible/, Isabelle Stengers, 2013.
-
-***                                                                 :BMCOL:
-:PROPERTIES:
-:BEAMER_col: .3
-:END:
-#+latex: \includegraphics[width=\linewidth]{images/une_autre_science_est_possible.jpg}\vspace{-3cm}
 * The Kratsios doctrine                                            :noexport:
 ** Merton's Norms (1942): /The Sociology of Science/
 # Fondateur de la 4S (Society for Social Studies of Science)
