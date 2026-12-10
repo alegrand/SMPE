@@ -142,7 +142,7 @@
 % \makeatletter
 % \newcommand{\verbatimfont}[1]{\renewcommand{\verbatim@font}{\ttfamily#1}}
 % \makeatother
-% \verbatimfont{\scriptsize}%small
+\verbatimfont{\scriptsize}%small
 % \let\endmintedbak=\endminted
 % \def\endminted{\endmintedbak\vspace{-1cm}}
 
@@ -604,17 +604,17 @@ import matplotlib
 print(matplotlib.__version__) 
 #+end_src
 
-\vspace{-.8\baselineskip}
+\vspace{.8\baselineskip}
 #+RESULTS:
 : 3.5.1
 
-\vspace{-.8\baselineskip}\pause
+\pause
 #+name: python3_apt
 #+begin_src shell :results output :exports both
 apt show python3-matplotlib
 #+end_src
 
-\vspace{-.8\baselineskip}
+\vspace{.8\baselineskip}
 #+RESULTS: python3_apt
 #+begin_example
 Package: python3-matplotlib
@@ -624,9 +624,9 @@ Maintainer: Sandro Tosi <morph@debian.org>
 Installed-Size: 27.6 MB
 Depends: libjs-jquery, libjs-jquery-ui, python-matplotlib-data (>= 3.5.1), 
          python3-dateutil, python3-pil.imagetk, python3-pyparsing (>= 1.5.6), 
-         python3-six (>= 1.4), python3-numpy (>= 1:1.20.0), python3-numpy-abi9, 
+         python3-six (>= 1.4), python3-numpy (>= 1:1.20.0), python3-numpy-abi9,
          python3 (<< 3.11), python3 (>= 3.9~), python3-cycler (>= 0.10.0), 
-         python3-fonttools, python3-kiwisolver, python3-packaging, python3-pil, 
+         python3-fonttools, python3-kiwisolver, python3-packaging, python3-pil,
          python3:any, libc6 (>= 2.29), libfreetype6 (>= 2.2.1), 
          libgcc-s1 (>= 3.3.1), libqhull-r8.0 (>= 2020.1), libstdc++6 (>= 11)
 Recommends: python3-tk
@@ -656,6 +656,7 @@ Description: Python based plotting system in a style similar to Matlab (Python 3
   \pause\vspace{-11.5cm}\hbox{\hspace{-1cm}\includegraphics<+>[width=1.25\linewidth]{images/python3-matplotlib.png}}%
 \end{overlayarea}
 #+END_EXPORT
+
 ** Non-standard ecosystems                                :noexport:B_frame:
 :PROPERTIES:
 :BEAMER_env: frame
@@ -760,7 +761,7 @@ loaded via a namespace (and not attached):
     #+latex: \vspace{.2cm}
     + Choose a stable image (and the smallest possible)
     + Include only the necessary libraries (e.g. no graphics libs)
-    + Avoid system updates (instead freeze sources)
+    + Avoid system updates (instead freeze sources, e.g., with debian snapshots)
   #+latex: \end{overlayarea}
   #+latex: \end{block}
   \pause
@@ -1034,50 +1035,6 @@ Media attention *inflates \textbf{conspiracy} opinions* $\frowny$
   - Scientific result are worthless.
   - Scientists can't even agree with each others on \rlap{economy/climate/vaccine/5G/...}
   - Stop the scientific dictatorship/lobby! 
-** Data fabrication Examples
-#+LaTeX: \hbox{\hspace{-.08\linewidth}\begin{overlayarea}{1.15\linewidth}{8cm}\vspace{-.3cm}\small
-
-- [[https://en.wikipedia.org/wiki/Dong-Pyou_Han][Dong-Pyou Han]] :: Assistant professor, Biomedical
-   sciences, Iowa State University, 2013\footnotesize
-
-  /*Falsified blood results* to make it appear as though a vaccine exhibited anti-HIV activity/
-  - Han and his team received
-    #+LaTeX: $\approx \$19$ million from NIH
-  - _*1 retracted publication*_ and *resignation* of university. Sentenced
-    in 2015 to *57 months imprisonment* for fabricating and falsifying
-    data in HIV vaccine trials.
-    #+LaTeX: \alert{$\$7.2$ million!}\pause
-  \normalsize
-- [[https://en.wikipedia.org/wiki/Diederik_Stapel][Diederik Stapel]] :: Professor, Social Psychology, Univ. Tilburg, 2011
-  # https://en.wikipedia.org/wiki/Diederik_Stapel#Scientific_misconduct
-  # - /Carnivores are more selfish than vegetarians/, 
-  #+BEGIN_QUOTE
-  \footnotesize
-  I failed as a scientist. I *adapted research data* and *fabricated
-  research*. Not once, but *several times*, not for a short period, but
-  *over a longer period of time*. [..] I am aware of the suffering and
-  sorrow that I caused to my colleagues... I *did not withstand the pressure
-  to score, to publish, the pressure to get better in time*. I wanted
-  too much, too fast. In a system where there are few checks and
-  balances, where people work alone, I took the wrong turn. \hfill _*58 retracted publications*_\pause
-  #+END_QUOTE
-- [[https://en.wikipedia.org/wiki/Brian_Wansink][Brian Wansink]] :: Professor, Psychological Nutrition, Cornell, 2016
-  # https://blogs.sciencemag.org/pipeline/archives/2018/02/26/gotta-be-a-conclusion-in-here-somewhere
-  # - /Mindless Eating/, /Obesity/, /Attractive names sustain increased vegetable intake in schools/
-  #+BEGIN_QUOTE
-  \footnotesize 
-  *I gave her a data set of a self-funded, failed study
-  which had null results*. I said "This cost us a lot of time and our
-  own money to collect. *There's got to be something here we can
-  salvage because it's a cool (rich & unique) data set*." I told her
-  what the analyses should be.
-  [..] Every day she came back with puzzling new results, and *every
-  day we would scratch our heads*, ask "Why," *and come up with another
-  way to reanalyze the data* with yet another set of plausible
-  hypotheses\hfill _*17 retracted publications*_
-  #+END_QUOTE
-#+LaTeX: \end{overlayarea}}
-
 ** Data falsification
 #+begin_export latex
 \centering
@@ -1145,7 +1102,7 @@ Yet, [[https://research.google/blog/accelerating-scientific-breakthroughs-with-a
 - \footnotesize While *Vannevar Bush* (Roosevelt and Truman advisor) was laying in 1945 (/Science: The Endless Frontier/) the groundwork for a new universalism and a state-funded, open science, Kratsios seeks to *reorganize science to serve American sovereignty and dominance*. It is the exact opposite
 - \footnotesize The /[[https://www.science.org/content/article/what-does-trump-s-call-gold-standard-science-really-mean][Gold Standard science]]/ promoted by Trump in May 2025 and "rooted in the /reproducibility crisis/" is actually a smokescreen to *get rid of "woke science"* (social science, climate, etc.) and *publicize pseudo-science*
 
-** The publication system collapse (1/2)
+** The publication system collapse (1/3)
 \small
 - \textbf{Dec 2025}: overwhelmed by AI-generated article submissions,
   arXiv enforces [[https://next.ink/207264/submergee-de-prepublications-generees-par-ia-sur-lia-arxiv-va-moderer-plus-strictement/][stricter moderation]] (no more survey).
@@ -1155,7 +1112,7 @@ Yet, [[https://research.google/blog/accelerating-scientific-breakthroughs-with-a
 - \textbf{ICLR'27}: submissions \times 3 compared to ICLR'26 (\times 2 compared to ICLR'25), [[https://reviewer3.com/evidence/iclr-submissions-2027][from 490 Submissions to 62,000 in Ten Years]]
 - \textbf{TMLR}: /The fraction of *desk rejected papers* at TMLR used to be about 6% in 2023 but is now at about *53%*/ ([[https://medium.com/@TmlrOrg/asking-authors-about-their-own-papers-3d2e04e5dee0][/Asking Authors About Their Own Papers/, by Nihar B. Shah, 09/26]])
 
-** The publication system collapse (2/2)
+** The publication system collapse (2/3)
 \small\vspace{-1em}
 
 - [[https://neurips.cc/Conferences/2026/ai-reviewing-experiment][\bf NeurIPS 2026 AI-Assisted Reviewing Experiment]]: \bgroup\footnotesize /Except for this review experiment, _NeurIPS does not authorize any other use of LLMs during the review process_. Any such use constitutes a violation of integrity policies and may result in consequences for reviewers and their submitted papers, including/ \rlap{\it desk rejection}\egroup
@@ -1518,6 +1475,7 @@ Techno-criticism or conscientious objection $\ne$ *reactionary* movement. It is 
 :BEAMER_env: ignoreheading
 :END:
 \appendix
+
 * That's all Folks!                                                :noexport:
 # @@latex:\newline\centerline{\includegraphics[height=4cm]{images/dont_do_drugs.jpg}}\vspace{-5cm}\newline@@
 ** Moving debate
