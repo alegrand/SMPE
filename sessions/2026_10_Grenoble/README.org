@@ -214,7 +214,7 @@ You have several weeks for doing these two assignments. We will debrief the Quic
 ** 4. 22/10/26  [ AL        ] Probabilities, CI, and estimation
 *** Feedback
 *** Slides and resources
-- Slides: From descriptive statistics to [[file:../../lectures/3_introduction_to_statistics.pdf][estimation]] and [[file:../2025/2025.10.23.Estimation-intro.pdf][unbiased estimators]].
+- Slides: From descriptive statistics to [[file:../../lectures/3_introduction_to_statistics.pdf][estimation]] and [[file:../2025_10_Grenoble/2025.10.23.Estimation-intro.pdf][unbiased estimators]].
 - [[file:../../lectures/lecture_descriptive_univariate.pdf][Slides: Summarizing data]]
 *** Homeworks
 Same as last week. Keep working on the two assignments. We will debrief the Quicksort assignment during the 6th lecture.
@@ -264,12 +264,12 @@ Same as last week. Keep working on the two assignments. We will debrief the Quic
 # - Compute independant CIs for the data in https://github.com/alegrand/M2R-ParallelQuicksort if you haven't done so yet
 # - Fit a linear model for the data in https://github.com/alegrand/M2R-ParallelQuicksort
 # - Advance the MOOC Peer evaluated exercise.  
-# *** Slides and resources
-# - Fitting a linear model for the data in https://github.com/alegrand/M2R-ParallelQuicksort
-# - Going beyond independant evaluations with the [[file:../../lectures/4_linear_model.pdf][linear model]]
-# *** Homeworks
-# - Keep building intuition on linear model
-# - Try to complete the peer-evaluation of the MOOC
+*** Slides and resources
+- Slides: From descriptive statistics to [[file:../../lectures/3_introduction_to_statistics.pdf][estimation]] and [[file:../2025_10_Grenoble/2025.10.23.Estimation-intro.pdf][unbiased estimators]].
+- Going beyond independant evaluations with the [[file:../../lectures/4_linear_model.pdf][linear model]]
+*** Homeworks
+- Keep building intuition on linear model
+- Try to complete the peer-evaluation of the MOOC
 ** No lecture (project)
 ** 8. 03/12/26  [ AL        ] Estimation, correlation
 # *** Feedback
@@ -282,13 +282,19 @@ Same as last week. Keep working on the two assignments. We will debrief the Quic
 # *** Homeworks
 # - Finish the previous homeworks and report your progress in your git project.
 # - Follow the module 3 if you haven't done so yet, choose a topic for the peer-evaluated final exercise of module 3, and start working on it.
+*** Slides and resources
+- Going beyond independant evaluations with the [[file:../../lectures/4_linear_model.pdf][linear model]]
+*** Homeworks
+- Keep building intuition on linear model
+- Try to complete the peer-evaluation of the MOOC
 ** 9. 10/12/26  [ AL        ] DoE
-# *** Slides and resources
-# - Lecture on [[file:../../lectures/5_design_of_experiments.pdf][Design of Experiments]] (factorial, screening, space-filling)
-# *** Homeworks
-# - Keep building intuition on linear model
-# - Mature the DoE techniques we have seen
-# - Try to complete the peer-evaluation of the MOOC
+*** Slides and resources
+- Slide 10 of [[file:../../lectures/talk_24_12_11_M1_UGA.pdf][2024 UGA M1 lecture]]
+- Lecture on [[file:../../lectures/5_design_of_experiments.pdf][Design of Experiments]] (factorial, screening, space-filling)
+*** Homeworks
+- Keep building intuition on linear model
+- Mature the DoE techniques we have seen
+- Try to complete the peer-evaluation of the MOOC
 ** 10. 17/12/26 [ AL        ] Scientific Integrity
 # *** Slides and resources
 # - [[file:../../lectures/lecture_scientific_integrity.pdf][Introduction to scientific integrity, deontology and ethics]]
