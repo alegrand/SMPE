@@ -118,10 +118,10 @@ cat README.org | grep '^\*\*.* \[' | sed -e 's/^\*\* //'
 4. 22/10/26  [ AL        ] Probabilities, CI, and estimation
 5. 05/11/26  [ CL        ] The publication system 1
 6. 12/11/26  [ AL        ] Scientific Integrity and Generative AI
-7. 19/11/26  [ JMV       ] Correlation, causality, and the linear model, Multiple testing and ANOVA (p-hacking), and a bit of DoE
-8. 03/12/26  [ AL        ] Estimation, correlation
-9. 10/12/26  [ AL        ] DoE
-10. 17/12/26 [ AL        ] Scientific Integrity
+7. 19/11/26  [ JMV       ] Estimation and the linear model
+8. 03/12/26  [ AL        ] Linear model and ANOVA (p-hacking)
+9. 10/12/26  [ AL        ] Correlation/causation, the linear model, and a bit of DoE
+10. 17/12/26 [ AL        ] End of DoE, Ethics (or Bayesian perspective)
 11. 07/01/27 [ *CL*        ] The publication system 2
 12. 14/01/27 [ AL        ] Ethics (AI and humain, climate change, societal challenges)
 
@@ -250,7 +250,7 @@ Same as last week. Keep working on the two assignments. We will debrief the Quic
 - [ ]  *If GenAI was ever used (even though I explicitly said it was forbidden in this lecture on the [[file:../../lectures/lecture_SMPE_overview.pdf][very first day]]), you have to  disclose its use using https://casrai.org/credit in combination with https://daliascale.org/ in a `GenAI_disclosure.md` file.*
 - [ ] Continue the quicksort hands-on by improving the experiment design and the analysis. Share your findings on the Pad and/or on your public fork of the project. 
 - [ ] Pick a topic for the peer evaluation of module 3. There is neither a deadline nor a global debrief on this personal assignment. I will give you some personal debrief on the pad as things go along. Again, using GenAI for this is forbidden, I want to see *your* contribution. Doing so will constitute a breach of scientific integrity.
-** 7. 19/11/26  [ JMV       ] Correlation, causality, and the linear model, Multiple testing and ANOVA (p-hacking), and a bit of DoE
+** 7. 19/11/26  [ JMV       ] Estimation and the linear model
 # *** Slides and resources
 # - Feedback on Challenger. See
 #   - https://utstat.toronto.edu/reid/sta2101f/shuttle.pdf
@@ -271,47 +271,51 @@ Same as last week. Keep working on the two assignments. We will debrief the Quic
 - Keep building intuition on linear model
 - Try to complete the peer-evaluation of the MOOC
 ** No lecture (project)
-** 8. 03/12/26  [ AL        ] Estimation, correlation
-# *** Feedback
-# - See the pad
-# *** Slides and resources
-# -  [[file:2025.10.23.Data-Statistics-Introduction.pdf][Data Statistics Introduction: on the nature of observations]];  [[file:2025.10.23.Estimation-intro.pdf][Estimation: How to get information from samples]]
-# # - A few words on [[file:../../lectures/lecture_correlation_causation.pdf][correlation and causality]].
-# - [[file:../2021_10_Grenoble/02_whyvisu.pdf][Slides: Why do we need to visualize data: The Anscombe's Quartet]] and as a bonus: [[https://www.autodesk.com/research/publications/same-stats-different-graphs][The Datasaurus]]. :)
-#   # - [[file:../../lectures/lecture_descriptive_univariate.pdf][Slides: Summarizing data]]
-# *** Homeworks
-# - Finish the previous homeworks and report your progress in your git project.
-# - Follow the module 3 if you haven't done so yet, choose a topic for the peer-evaluated final exercise of module 3, and start working on it.
+** 8. 03/12/26  [ AL        ] Linear model and ANOVA (p-hacking)
 *** Slides and resources
 - Going beyond independant evaluations with the [[file:../../lectures/4_linear_model.pdf][linear model]]
 *** Homeworks
 - Keep building intuition on linear model
 - Try to complete the peer-evaluation of the MOOC
-** 9. 10/12/26  [ AL        ] DoE
+** 9. 10/12/26  [ AL        ] Correlation/causation, the linear model, and a bit of DoE
 *** Slides and resources
 - Slide 10 of [[file:../../lectures/talk_24_12_11_M1_UGA.pdf][2024 UGA M1 lecture]]
+- Slide 6-8 of [[file:../../lectures/lecture_correlation_causation.pdf][Correlation and causation]]
 - Lecture on [[file:../../lectures/5_design_of_experiments.pdf][Design of Experiments]] (factorial, screening, space-filling)
 *** Homeworks
 - Keep building intuition on linear model
 - Mature the DoE techniques we have seen
 - Try to complete the peer-evaluation of the MOOC
-** 10. 17/12/26 [ AL        ] Scientific Integrity
-# *** Slides and resources
-# - [[file:../../lectures/lecture_scientific_integrity.pdf][Introduction to scientific integrity, deontology and ethics]]
-# # - [[file:11_chatbot.pdf][Slides on Lovots and chatbots]]
-# *** Homeworks
-# - Complete the Peer Evaluated exercise from the MOOC.
-# # You'll find is a random student/topic assignment on the bottom of the
-# # [[https://codimd.math.cnrs.fr/0O2AeqE7TCijWofhF3SK-g][Pad]] (you may trade a topic with someone else if you’re really
-# # uncomfortable with the one you’ve been assigned; you may even pick an
-# # other topic if you can’t trade yours but I’d like everyone to work on
-# # different topics as much as posible). I have only quickly read through
-# # most of these these documents so do not expect extraordinay
-# # content. Prepare a short presentation with the pros and cons of each
-# # technology. You will present (1) the problems it tries to address, (2)
-# # to what extent it does, (3) whether it unlocked other
-# # usages/problems. (4) Indicate in which of the 4th scenarios of the
-# # ADEME (https://transitions2050.ademe.fr/en) this technology is rooted.
+** 10. 17/12/26 [ AL        ] End of DoE, Ethics (or Bayesian perspective)
+*** Slides and resources
+- Lecture on [[file:../../lectures/5_design_of_experiments.pdf][Design of Experiments]] (space-filling, D-optimal designs)
+- [[file:../../lectures/lecture_scientific_integrity.pdf][Ethic and regulation]] (slides 8-16)
+- [[file:../../lectures/lecture_bayesian_statistics_introduction.pdf][Bayesian perspective,and model selection]], [[file:../2020_10_Grenoble/bandits.pdf][online optimization and
+  bandits problems]] /(from [[https://gitlab.inria.fr/gast/polaris_days_2019_slides][Nicolas Gast]])/ (in an additional lecture on January)
+# - [[file:../2024_10_Grenoble/11_chatbot.pdf][Slides on Lovots and chatbots]]
+*** Homeworks
+- Complete the Peer Evaluated exercise from the MOOC.
+- Remember, if GenAI has been used (and even though I explicitly said it was
+  forbidden in this lecture), the least you should do is disclose its
+  use (e.g., with https://casrai.org/credit +
+  https://daliascale.org/fr/) for each assignment you worked on.
+- Remember Cyril's homeworks for the 07/01. Read the papers available [[https://cloud.univ-grenoble-alpes.fr/s/3Ro6LpMbP6fckFH][here]]. Spend no more than
+  10-15 minutes per article and try to answer the following questions:
+  - Is this paper worth being read?
+  - Is it a famous paper?
+  - Any other point about it you would like to make...
+- You'll find a random student/topic assignment on the bottom of the
+  [[https://codimd.math.cnrs.fr/L-taV29nRnaiskzgygrdHA][Pad]] (you may trade a topic with someone else if you’re really
+  uncomfortable with the one you’ve been assigned; you may even pick
+  an other topic if you can’t trade yours but I’d like to have a wide
+  variety of topics addressed). I have only quickly
+  read through most of these these documents so do not expect
+  extraordinay content. Prepare a short presentation with the pros and
+  cons of each technology. You will present (1) the problems it tries
+  to address, (2) to what extent it does, (3) whether it unlocked
+  other usages/problems. (4) Indicate in which of the 4th scenarios of
+  the ADEME (https://transitions2050.ademe.fr/en) this technology is
+  rooted.
 ** Winter vacations
 ** 11. 07/01/27 [ *CL*        ] The publication system 2
 # *** Slides and resources
